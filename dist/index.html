@@ -1,116 +1,26 @@
 <!doctype html>
-<html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#08080a"><title>Charosga maktub · 24</title>
+<html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#efe6e9"><title>Charos uchun · Ikki gul va bir maktub</title>
 <style>
-:root{color-scheme:dark;--red:#e60000;--paper:#f4f2ee;--muted:#aaa8ad;--line:#343336;--mono:"JetBrains Mono",Consolas,monospace}*{box-sizing:border-box}body{margin:0;background:#08080a;color:var(--paper);font:16px/1.6 Inter,"Segoe UI",sans-serif}.story{height:490svh}.stage{position:sticky;top:0;height:100svh;min-height:400px;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 55% 74%,#220c10,transparent 54%),#08080a}header,.controls{position:absolute;inset-inline:5vw;display:flex;align-items:center;justify-content:space-between;border-color:var(--line)}header{top:0;height:10%;border-bottom:1px solid var(--line)}.brand{font:900 19px/1 Arial,sans-serif;letter-spacing:-.07em}.brand b{color:var(--red)}.date,.kicker,.hint,nav button,.counter,.frame-label{font:12px/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase}.date,.hint,.counter{color:var(--muted)}.date b{color:white}.title{position:absolute;left:5vw;top:33%;width:46%;z-index:2;pointer-events:none}.kicker{color:#ccc;margin:0 0 26px}.kicker:before{content:"";display:inline-block;background:var(--red);width:28px;height:3px;vertical-align:middle;margin-right:10px}h1,h2{margin:0}h1{font:950 clamp(44px,7.6vw,122px)/.86 Arial,"Segoe UI",sans-serif;letter-spacing:-.08em;text-transform:uppercase}h1 i{display:block;font:italic .78em/1.05 Georgia,serif;text-transform:none;color:#d0c4c4;letter-spacing:-.055em;margin-top:.12em}.frame{position:absolute;inset:16% 5% 16% 51%;border:1px solid #444047;background:radial-gradient(ellipse at 50% 50%,#261117,transparent 67%),repeating-linear-gradient(0deg,#ffffff02 0 1px,transparent 1px 4px),#0d0c10;z-index:-2}.frame:after,.frame:before{content:"";position:absolute;width:15px;height:15px;border-color:#d4babc}.frame:before{left:-1px;top:-1px;border-left:2px solid;border-top:2px solid}.frame:after{bottom:-1px;right:-1px;border-bottom:2px solid;border-right:2px solid}.frame-label{position:absolute;left:14px;top:12px;margin:0;font-size:11px;color:#d0bfc1}.frame-label:before{content:"// ";color:#ff4646}canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}.action{position:absolute;left:5vw;bottom:22%}button{cursor:pointer;color:inherit}.next,.again{background:var(--paper);color:#0c0c0e;font:700 13px var(--mono);letter-spacing:.065em;padding:16px 23px;border:1px solid var(--paper);transition:background .2s}.next:hover,.again:hover{background:#ffd8d7}.hint{font-size:11px;margin:10px 0}.controls{bottom:0;min-height:10%;border-top:1px solid var(--line);gap:10px}nav{display:flex;gap:clamp(12px,3vw,44px)}nav button{border:0;padding:9px 0;background:none;color:var(--muted)}nav button[aria-current=true]{color:#fff;border-bottom:2px solid var(--red)}button:focus-visible{outline:2px solid #ff5353;outline-offset:4px}.letter{min-height:90svh;display:grid;place-items:center;background:#101012;padding:72px 7vw}.paper{width:min(100%,660px);border-top:3px solid var(--red);padding-top:36px}.paper h2{font:800 clamp(38px,6vw,74px)/1 Arial,sans-serif;letter-spacing:-.06em}.paper h2 i{font-family:Georgia,serif;font-weight:400}.paper p{font:clamp(20px,2.3vw,26px)/1.65 Georgia,serif;color:#d3ccce}.again{margin-top:12px}
-@media(max-width:720px) and (orientation:portrait){header{height:8%}.title{top:11%;width:90%}.kicker{margin:0 0 9px}.title h1{font-size:clamp(42px,10vw,68px)}.title h1 i{display:inline;margin-left:.22em}.frame{inset:27% 5% 25%}.action{bottom:10.5%;width:90%;display:flex;align-items:center;gap:14px}.hint{max-width:130px}.controls{min-height:8%}nav{gap:13px}nav button{font-size:11px}}
-@media(max-height:560px){.kicker{margin-bottom:10px}.title{top:23%}.title h1{font-size:clamp(36px,6vw,66px)}.action{bottom:14%}.next{padding:9px 16px}.hint{margin:3px 0}.frame-label{font-size:10px}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:#453847;background:#f4eaf0;font:17px/1.6 "Segoe UI",sans-serif}button,a{font:inherit;color:inherit}button{border:0;cursor:pointer}a{text-decoration:none}button:focus-visible,a:focus-visible{outline:3px solid #7b4577;outline-offset:5px}.scene{position:relative;overflow:hidden;isolation:isolate;min-height:100svh}.hero{display:grid;align-items:center;background:radial-gradient(ellipse at 80% 20%,#f7dae5 0,transparent 49%),radial-gradient(ellipse at 73% 83%,#a7b5ca,transparent 54%),linear-gradient(109deg,#fbf6f1 9%,#f2e5e6 58%,#d5cbdc)}header{position:absolute;left:6vw;top:28px;font:italic 22px Georgia,serif;color:#685363}.music{position:fixed;z-index:5;right:5vw;top:20px;padding:10px 17px;border-radius:24px;background:#fff9f4ef;color:#50414e;box-shadow:0 4px 25px #54394a16;font-size:14px}.copy{position:relative;z-index:1;width:min(47%,690px);margin:85px 0 90px 8vw}.over{font:600 12px/1.5 "Segoe UI",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#795b73}.copy h1,.copy h2,.letter h2{font:normal clamp(52px,7vw,112px)/1 Georgia,"Times New Roman",serif;letter-spacing:-.065em;margin:20px 0}.copy h1 i{display:block;color:#946079}.copy p:not(.over){max-width:385px;font:20px/1.55 Georgia,serif}.pill{display:inline-block;padding:13px 25px;background:#674956;color:white;border-radius:30px;margin-top:14px;font-size:15px}.pill:hover{background:#513947}.bouquet{position:absolute;inset:6% -3% 0 43%;pointer-events:none}.flower{position:absolute;object-fit:contain;animation:sway 10s ease-in-out infinite alternate;transform-origin:50% 88%;filter:drop-shadow(4px 15px 14px #51384722)}.blue{width:57%;height:80%;left:4%;top:8%;rotate:-18deg}.pink{width:77%;height:83%;right:-1%;top:4%;rotate:12deg;animation-delay:-6s}.bouquet:before,.dream:before{content:"";position:absolute;width:50%;height:50%;top:19%;left:18%;border-radius:50%;background:#fff8f3;filter:blur(54px);opacity:.53}.dust{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden}.dust i{position:absolute;width:4px;height:4px;border-radius:50%;background:#fffcf1;box-shadow:0 0 8px #fff;animation:float 9s ease-in-out infinite alternate}.dream{display:grid;align-items:center;background:radial-gradient(ellipse at 30% 43%,#f7f0f6,transparent 52%),linear-gradient(145deg,#d9d3e1,#d2dfeb 55%,#f5ecef)}.dream:before{left:3%}.dream .copy{width:39%;margin-left:56%;}.dream .copy h2{font-size:clamp(45px,5.8vw,90px);color:#47546d}.fairy{width:54%;height:74%;top:12%;left:2%;animation-duration:13s}.letter{min-height:95svh;display:grid;place-items:center;text-align:center;padding:100px 24px;background:radial-gradient(ellipse at 75% 30%,#f8e3ed,transparent 60%),linear-gradient(155deg,#f5ecef,#faf5ee 55%,#e9d8e2)}.letter article{max-width:640px}.letter h2{font-size:clamp(48px,6vw,86px);color:#74465c}.letter p:not(.over){font:clamp(19px,2vw,25px)/1.65 Georgia,serif}.signature{font-style:italic!important;color:#84506c}.restart{background:#fff8f0;color:#62465a}.note{position:fixed;top:66px;right:5vw;font-size:13px;background:#fff6ef;padding:4px 12px;border-radius:16px;z-index:5}.note:empty{display:none}
+@keyframes sway{from{transform:translate3d(0,0,0) rotate(-2deg)}to{transform:translate3d(0,-8px,0) rotate(2deg)}}@keyframes float{0%{transform:translateY(8px);opacity:.12}70%{opacity:.85}100%{transform:translateY(-36px);opacity:.25}}.paused .flower,.paused .dust i{animation-play-state:paused}
+@media(max-width:720px){header{top:21px;font-size:19px}.music{top:15px}.hero{display:flex;flex-direction:column;justify-content:flex-end;padding:0 6vw 6svh}.bouquet{inset:8% 1% 43% 0}.copy,.dream .copy{width:100%;margin:0;text-align:center}.copy p:not(.over){max-width:370px;margin:10px auto}.copy h1{font-size:clamp(48px,10vw,65px);margin:12px 0}.copy h1 i{display:inline}.copy .over{margin:0}.hero .copy{margin-top:48svh}.dream{display:flex;flex-direction:column;justify-content:flex-end;padding:0 7vw 7svh}.dream .copy{margin-top:51svh}.fairy{width:86%;height:46%;left:7%;top:5%}.copy h2{margin:12px 0}.letter{padding-block:80px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.flower,.dust i{animation:none}}
 </style></head><body>
-<main><div class="story"><section class="stage" aria-label="Charos uchun zarrachali tabrik"><div class="frame"><p class="frame-label">Charosga · Maktub</p></div><canvas aria-label="Nuqtali konvert, qizil girdob, Charos ismi va atirgul" role="img"></canvas>
-<header><span class="brand">ZXAM<b> / </b>Charos</span><span class="date"><b>24</b> / Tug‘ilgan kun</span></header><div class="title"><p class="kicker">Bir oqshom, bir maktub</p><h1>Charos<i>sen uchun.</i></h1></div>
-<div class="action"><button class="next">Konvertni ochish</button><p class="hint">Yoki pastga sur</p></div>
-<div class="controls"><nav aria-label="Sahnalar"><button>Konvert</button><button>Girdob</button><button>Ism</button><button>Atirgul</button></nav><span class="counter">01 / 04</span></div></section></div>
-<section class="letter"><article class="paper"><h2>Aziz <i>Charos,</i></h2><p>Bugun senga bir atirgul yuborgim keldi. Uni qo‘lingga tutqaza olmaganim uchun gulbarglarini mayda yulduzlardan yig‘dim.</p><p>Yangi yoshingda sevgan qo‘shig‘ingni qayta-qayta eshitishga, ko‘ngling tortgan shaharga borishga va dilingdagi gapni aytishga vaqt top. Eng go‘zal kunlaring hali oldinda bo‘lsin.</p><p><i>Tug‘ilgan kuning muborak.</i></p><button class="again">Maktubni qayta ochish</button></article></section></main>
+<audio id="audio" preload="none" src="media/song-1.m4a"></audio><button class="music" id="music" aria-pressed="false">♫ Musiqani yoqish</button><span class="note" role="status"></span>
+<main><section class="scene hero" id="bosh"><header>Charosga</header><div class="bouquet"><img class="flower blue" src="media/rose.webp" alt="Ko‘k atirgul"><img class="flower pink" src="media/pink.webp" alt="Ochilgan pushti atirgul" fetchpriority="high"></div><div class="dust" aria-hidden="true"></div><div class="copy"><p class="over">24 · Tug‘ilgan kuning uchun</p><h1>Charos, <i>bu gullar senga.</i></h1><p>Qaysi gulni tanlashni o‘yladim. Ko‘k atirgulni ham, pushtisini ham yaxshi ko‘rishing esimga tushdi. Ikkalasini ham oldim.</p><a class="pill start" href="#bog">Syurprizni ochish</a></div></section>
+<section class="scene dream" id="bog"><img class="flower fairy" loading="lazy" src="media/fairy.webp" alt="Ko‘k atirgulning gulbargiga qo‘ngan qanotli pari"><div class="dust" aria-hidden="true"></div><div class="copy"><p class="over">Ko‘k atirgul bag‘rida</p><h2>Bitta tilak tila.</h2><p>Hozir xayolingga birinchi kelgan orzuni eslab qol. Bir kuni u amalga oshganda, balki shu gul ham yodingga tushar.</p><a class="pill start" href="#maktub">Maktubni o‘qish</a></div></section>
+<section class="letter" id="maktub"><article><p class="over">Senga atalgan maktub</p><h2>Aziz Charos,</h2><p>Tug‘ilgan kuning muborak, Babysita! Bugun sen uchun vaqt sal sekinroq o‘tsin. Yaxshi ko‘rgan qo‘shig‘ingni oxirigacha tinglashga, tilak tilashga, eng yaqinlaring bilan uzoq kulib o‘tirishga ulgurgin.</p><p>Yangi yoshingda sog‘lig‘ing mustahkam, ko‘ngling xotirjam bo‘lsin. Aytgan gapingni eshitadigan, aytmaganingni ham sezadigan insonlar doim yoningda yursin.</p><p>Bir kuni kechga yaqin uyga qaytayotib, «Men aynan shunday hayotni orzu qilgandim», deb o‘ylashingni tilayman.</p><p class="signature">Mehr bilan, sen uchun.</p><a class="pill restart" href="#bosh">Gullarga qaytish</a></article></section></main>
 <script>
-const canvas=document.querySelector('canvas'), ctx=canvas.getContext('2d');
-const story=document.querySelector('.story'), stage=document.querySelector('.stage'), nav=[...document.querySelectorAll('nav button')];
-const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-const clamp=x=>Math.max(0,Math.min(1,x)), smooth=x=>{x=clamp(x);return x*x*(3-2*x)},mix=(a,b,t)=>a+(b-a)*t, rnd=Math.random, tau=Math.PI*2;
-const silver=['#ddd8d7','#817b81','#fffaf6','#a9a2a5'],pink=['#b11229','#ef2639','#ff8c94','#e60000'],green=['#589d93','#81ccae','#b0edce','#4fa78f'];
-// Sample real letterforms so the same luminous grains can assemble into readable ink.
-function lettering(word,font,size){
- const mask=document.createElement('canvas');mask.width=1000;mask.height=260;
- const m=mask.getContext('2d');m.font=font;m.textAlign='center';m.textBaseline='middle';m.fillText(word,500,130);
- const pixels=m.getImageData(0,0,1000,260).data,points=[];
- const scale=size/m.measureText(word).width;
- for(let y=0;y<260;y+=2)for(let x=0;x<1000;x+=2)if(pixels[(y*1000+x)*4+3]>90)points.push([(x-500)*scale,(y-130)*scale]);
- return points;
-}
-const nameInk=lettering('Charos','italic 180px "Edwardian Script ITC","Monotype Corsiva","Segoe Script",Georgia,serif',440);
-const address=lettering('S E N G A','35px Georgia',100);
-const choose=a=>a[Math.floor(rnd()*a.length)];
-function envelope(i){
- const u=rnd(),j=(rnd()-.5)*1.5;
- if(i%12===0){const p=choose(address);return [p[0],p[1]+52,0]}
- if(i%12===1){const a=rnd()*tau,v=Math.sqrt(rnd());return [v*16*Math.sin(a)**3,v*(-13*Math.cos(a)+5*Math.cos(2*a)+2*Math.cos(3*a)+Math.cos(4*a))+11,1]}
- if(i%12>=3&&i%12<=8){const x=Math.round((rnd()-.5)*334/3)*3,y=Math.round((rnd()-.5)*198/3)*3;return [x,y,2]}
- const lines=[[-170,-104,170,-104],[-170,104,170,104],[-170,-104,-170,104],[170,-104,170,104],[-170,104,-28,-4],[170,104,28,-4],[-170,-104,0,12],[170,-104,0,12]];
- const line=choose(lines),[x,y,x2,y2]=line;
- return [mix(x,x2,u)+j,mix(y,y2,u)+j,lines.indexOf(line)>5?3:0,u];
-}
-// Paint the bloom first, then sample its light and shadow into a halftone grid.
-function rosePrint(){
- const plate=document.createElement('canvas');plate.width=440;plate.height=390;
- const b=plate.getContext('2d');b.translate(220,148);
- b.strokeStyle='#aaa4a6';b.lineWidth=4;b.beginPath();b.moveTo(0,0);b.bezierCurveTo(22,82,-18,158,2,222);b.stroke();
- function leaf(x,y,s,side){b.save();b.translate(x,y);b.scale(side*s,s);const tint=b.createLinearGradient(0,0,70,-50);tint.addColorStop(0,'#454347');tint.addColorStop(1,'#f3e1da');b.fillStyle=tint;b.beginPath();b.moveTo(0,0);b.bezierCurveTo(8,-26,53,-49,85,-50);b.bezierCurveTo(63,-13,44,7,0,0);b.fill();b.lineWidth=2;b.strokeStyle='#353137';b.beginPath();b.moveTo(1,0);b.lineTo(75,-45);b.stroke();b.restore()}
- leaf(6,102,1,1);leaf(-1,158,.8,-1);
- for(let ring=5;ring>=0;ring--){
-  const count=ring+4,rad=12+ring*16;
-  for(let j=0;j<count;j++){
-   b.save();b.scale(1,.84);b.rotate((j/count)*tau+ring*.71);b.translate(0,-rad*.46);
-   const grad=b.createLinearGradient(0,-rad*.89,0,rad*.39);grad.addColorStop(0,'#ffb4a7');grad.addColorStop(.14,'#ee4546');grad.addColorStop(.48,'#a41627');grad.addColorStop(1,'#380e1c');b.fillStyle=grad;
-   b.beginPath();b.moveTo(-rad*.71,-rad*.05);b.bezierCurveTo(-rad*.99,-rad*.64,-rad*.31,-rad*.99,rad*.25,-rad*.79);b.bezierCurveTo(rad*.79,-rad*.71,rad*.96,-rad*.3,rad*.65,-rad*.02);b.bezierCurveTo(rad*.19,rad*.39,-rad*.15,rad*.32,-rad*.71,-rad*.05);b.fill();b.strokeStyle='#ef7779';b.lineWidth=1.3;b.stroke();b.restore()
-  }
- }
- const data=b.getImageData(0,0,440,390).data, dots=[];
- for(let row=0;row<390;row+=3)for(let x=1+(row%2);x<440;x+=3){const n=(row*440+x)*4;if(data[n+3]<140)continue;
-  const red=data[n],g=data[n+1],blue=data[n+2],light=(red*.3+g*.59+blue*.11)/255;
-  dots.push({x:(x-220)*.81,y:(row-179)*.81,color:'rgb('+red+','+g+','+blue+')',size:.72+1.35*light})
- }
- return dots;
-}
-const print=rosePrint();
-const grains=Array.from({length:print.length},(_,i)=>{const a=rnd()*tau,rad=80+rnd()*620;return {env:envelope(i),name:choose(nameInk),rose:print[i],ox:0,oy:0,vx:0,vy:0,a,rad,spiral:Math.sqrt(rnd()),seed:rnd(),size:.52+rnd()*1.16,shade:i%4}});
-const stars=Array.from({length:180},()=>[rnd(),rnd(),rnd(),rnd()*tau]);
-let width,height,unit,range,chapter=-1,flight=null,initial=performance.now(),frame=0;
-let originX=0,originY=0;const frameBox=document.querySelector('.frame');
-function resize(){width=stage.clientWidth;height=stage.clientHeight;const d=Math.min(devicePixelRatio||1,2);canvas.width=width*d;canvas.height=height*d;ctx.setTransform(d,0,0,d,0,0);const rect=frameBox.getBoundingClientRect(),base=stage.getBoundingClientRect();originX=rect.left-base.left+rect.width/2;originY=rect.top-base.top+rect.height*.53;unit=Math.min(rect.width*.84/450,rect.height*.77/300,2.25);range=story.offsetHeight-height;requestDraw()}
-const pointer={x:0,y:0,active:false};
-function track(e){if(reduced.matches)return;const b=stage.getBoundingClientRect();pointer.x=(e.clientX-b.left-originX)/unit;pointer.y=(e.clientY-b.top-originY)/unit;pointer.active=true;requestDraw()}
-stage.addEventListener('pointermove',track);stage.addEventListener('pointerdown',track);
-for(const event of ['pointerleave','pointercancel','pointerup'])stage.addEventListener(event,()=>pointer.active=false);
-const stops=[0,.37,.61,.90];
-function go(target){const now=performance.now();flight={from:scrollY,to:target,start:now,duration:reduced.matches?0:Math.max(650,Math.abs(target-scrollY)/height*1800)};requestDraw()}
-function cancel(){flight=null}
-addEventListener('wheel',cancel,{passive:true});addEventListener('touchstart',cancel,{passive:true});addEventListener('keydown',e=>{if(['ArrowDown','ArrowUp','PageDown','PageUp','Home','End',' '].includes(e.key))cancel()});
-nav.forEach((b,i)=>b.onclick=()=>go(stops[i]*range));document.querySelector('.again').onclick=()=>go(0);
-document.querySelector('.next').onclick=()=>go(chapter===3?story.offsetHeight:stops[3]*range);
-const titles=['Charos<i>sen uchun.</i>','Bir hovuch <i>yulduz.</i>','Bir ism, <i>ming shu’la.</i>','Senga bir <i>atirgul.</i>'];
-const captions=['Bir oqshom, bir maktub','Tun bag‘rida','Shu maktub egasiga','Tug‘ilgan kuning muborak'];
-function labels(p){const index=p<.26?0:p<.49?1:p<.76?2:3;if(index===chapter)return;chapter=index;
- document.querySelector('.frame-label').textContent=['Charosga · Maktub','Qizil girdob','Charos · Imzo','Atirgul · Sen uchun'][index];document.querySelector('h1').innerHTML=titles[index];document.querySelector('.kicker').textContent=captions[index];document.querySelector('.counter').textContent='0'+(index+1)+' / 04';document.querySelector('.next').textContent=['Konvertni ochish','Davom etish','Gulni ochish','Tabrikni o‘qish'][index];nav.forEach((b,i)=>b.setAttribute('aria-current',String(i===index)))}
-function requestDraw(){if(!frame)frame=requestAnimationFrame(draw)}
-function draw(now){
- frame=0;if(flight){const f=flight,k=f.duration?clamp((now-f.start)/f.duration):1;scrollTo(0,mix(f.from,f.to,smooth(k)));if(k===1)flight=null}
- const p=clamp(scrollY/range),t=reduced.matches?0:now*.001;labels(p);
- ctx.clearRect(0,0,width,height);ctx.fillStyle='#b9b8bf';
- for(const [x,y,s,a] of stars){ctx.globalAlpha=.06+.10*s+.04*Math.sin(t*.65+a);ctx.fillRect(x*width,y*height,s*1.3+.45,s*1.3+.45)}
- ctx.save();ctx.translate(originX,originY);ctx.scale(unit,unit);
- const intro=reduced.matches?1:smooth((now-initial)/1450),flap=smooth((p-.06)/.11),swirl=smooth((p-.16)/.18),bloom=smooth((p-.70)/.17),rotation=t*.22;
- for(const g of grains){
- const [ex,ey,kind,u]=g.env;
- let x=ex,y=ey-(kind===3?u:kind===1?1:0)*flap*215;
- let color=kind===1?pink[g.shade]:silver[g.shade],alpha=kind===2?(.12+.29*(1-(ey+104)/208)):.93;
- if(swirl>0){
- const radius=29+g.spiral*150,angle=g.a+g.spiral*5+t*.60;
- const wx=Math.cos(angle)*radius,wy=Math.sin(angle)*radius*.32+7*Math.sin(angle*2+g.spiral*7);
- x=mix(x,wx,swirl);y=mix(y,wy,swirl);if(swirl>g.seed)color=pink[g.shade];
- const ink=smooth((p-.435-(g.name[0]/440+.5)*.075)/.085);
- x=mix(x,g.name[0],ink);y=mix(y,g.name[1],ink);
- if(ink>g.seed)color=['#efc2c6','#fff1ef','#cbaeb2','#fce0d9'][g.shade];alpha=.64+g.seed*.34;
- if(bloom>0){const dot=g.rose,fx=dot.x+Math.sin(rotation)*dot.y*.021,fy=dot.y;
- const arc=Math.sin(bloom*Math.PI);x=mix(x,fx,bloom)+arc*45*Math.cos(g.a);y=mix(y,fy,bloom)+arc*55*Math.sin(g.a);
- if(bloom>g.seed)color=dot.color;alpha=mix(alpha,1,bloom)}
- }
- x=mix(Math.cos(g.a)*g.rad,x,intro);y=mix(Math.sin(g.a)*g.rad*.7,y,intro);
- const dx=x-pointer.x,dy=y-pointer.y,dist=Math.hypot(dx,dy);
- if(pointer.active&&dist<40){const force=(1-dist/40)*2.3;g.vx+=force*dx/(dist||1);g.vy+=force*dy/(dist||1);if(g.shade===0)color='#ff2c32'}
- g.vx=(g.vx-g.ox*.075)*.82;g.vy=(g.vy-g.oy*.075)*.82;g.ox+=g.vx;g.oy+=g.vy;x+=g.ox;y+=g.oy;
- ctx.fillStyle=color;ctx.globalAlpha=alpha*(.92+.07*Math.sin(g.a+t*1.6));const s=mix(kind===2?1.35:g.size,g.rose.size,bloom);ctx.beginPath();ctx.arc(x,y,s*.65,0,tau);ctx.fill();
- if(g.shade===2&&g.seed>.86){ctx.globalAlpha=.09;ctx.fillRect(x-s,y-s,s*3,s*3)}
- }
- ctx.restore();ctx.globalAlpha=1;if(flight||(!reduced.matches&&scrollY<=range+height&&!document.hidden))requestDraw()
-}
-addEventListener('resize',resize);addEventListener('scroll',requestDraw,{passive:true});document.addEventListener('visibilitychange',requestDraw);reduced.addEventListener('change',requestDraw);resize();
+const player=document.querySelector('audio'),button=document.querySelector('#music'),note=document.querySelector('.note');
+const songs=['media/song-1.m4a','media/song-2.m4a','media/song-3.m4a'];
+let current=0,wanted=false,started=false,failures=0;
+player.volume=.4;
+function update(){button.textContent=player.paused?'♫ Musiqani yoqish':'Ⅱ Musiqani to‘xtatish';button.setAttribute('aria-pressed',String(!player.paused))}
+function play(){wanted=true;started=true;note.textContent='';player.play().catch(e=>{if(e.name==='NotAllowedError'){wanted=false;note.textContent='Musiqani boshlash uchun ♫ ni bosing.'}update()})}
+function advance(){current=(current+1)%songs.length;player.src=songs[current];if(wanted)play()}
+player.addEventListener('ended',advance);player.addEventListener('playing',()=>{failures=0;update()});player.addEventListener('pause',update);
+player.addEventListener('error',()=>{if(!wanted)return;if(++failures<songs.length){advance()}else{wanted=false;note.textContent='Audio yuklanmadi. Qayta urinib ko‘ring.';update()}});
+button.onclick=()=>{if(wanted&&!player.paused){wanted=false;player.pause()}else{failures=0;play()}};
+document.addEventListener('click',e=>{if(!started&&e.target!==button)play()});
+for(const layer of document.querySelectorAll('.dust')){for(let i=0;i<16;i++){const mote=document.createElement('i');mote.style.left=(i*37%99)+'%';mote.style.top=(i*59%95)+'%';mote.style.animationDelay=(-i*.87)+'s';layer.append(mote)}}
+if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>{for(const e of entries)e.target.classList.toggle('paused',!e.isIntersecting)});document.querySelectorAll('.scene').forEach(s=>observer.observe(s))}
 </script></body></html>
-
