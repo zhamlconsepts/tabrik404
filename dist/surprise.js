@@ -1,6 +1,9 @@
 (() => {
   'use strict';
   const $ = (selector) => document.querySelector(selector);
+  const language = $('#language');
+  let english = false;
+  const t = (uz, en) => (english ? en : uz);
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const clamp = (x) => Math.min(1, Math.max(0, x));
   const mix = (a, b, p) => a + (b - a) * p;
@@ -23,8 +26,13 @@
   function audioState() {
     const active = wanted && !player.paused;
     playButton.setAttribute('aria-pressed', String(active));
-    playButton.setAttribute('aria-label', active ? 'Musiqani to‘xtatish' : 'Musiqani yoqish');
-    $('#music-text').textContent = active ? 'Musiqa ' + (song + 1) + '/3' : 'Musiqa';
+    playButton.setAttribute(
+      'aria-label',
+      active ? t('Musiqani to‘xtatish', 'Pause music') : t('Musiqani yoqish', 'Play music'),
+    );
+    $('#music-text').textContent = t('Musiqa', 'Music');
+    $('#track-number').hidden = !active;
+    $('#track-number').textContent = song + 1 + '/3';
     next.hidden = !started;
   }
   async function play() {
@@ -36,7 +44,7 @@
     } catch (err) {
       if (err.name === 'AbortError' || err.name === 'NotSupportedError') return;
       wanted = false;
-      status.textContent = 'Musiqa tugmasini bosing';
+      status.textContent = t('Musiqa tugmasini bosing', 'Tap to play music');
     }
     audioState();
   }
@@ -58,7 +66,10 @@
       return;
     }
     wanted = false;
-    status.textContent = 'Musiqa yuklanmadi. Qayta urinib ko‘ring.';
+    status.textContent = t(
+      'Musiqa yuklanmadi. Qayta urinib ko‘ring.',
+      'Music couldn’t load. Please try again.',
+    );
     audioState();
   });
   playButton.onclick = () => {
@@ -80,15 +91,8 @@
     if (!started) play();
   }
   document.addEventListener('click', (e) => {
-    if (!e.target.closest('.music')) startMusic();
+    if (!e.target.closest('.controls')) startMusic();
   });
-  document.addEventListener(
-    'touchend',
-    (e) => {
-      if (!e.target.closest('.music')) startMusic();
-    },
-    { passive: true },
-  );
 
   const colors = ['#eab14f', '#6c96eb', '#f681a7', '#a683db', '#f7c966', '#EC679A'];
   const decor = $('#foil');
@@ -204,13 +208,21 @@
   function light(index, lit) {
     const candle = candles[index];
     candle.classList.toggle('out', !lit);
-    candle.setAttribute('aria-label', index + 1 + (lit ? '‑shamni o‘chirish' : '‑shamni yoqish'));
+    candle.setAttribute(
+      'aria-label',
+      t(
+        index + 1 + (lit ? '-shamni o‘chirish' : '-shamni yoqish'),
+        (lit ? 'Blow out candle ' : 'Light candle ') + (index + 1),
+      ),
+    );
   }
   function showCakeState() {
     const done = candles.every((candle) => candle.classList.contains('out'));
     if (done && !blow.hidden) celebrate();
     const focus = blow === document.activeElement || relight === document.activeElement;
-    prompt.textContent = done ? 'Tilaging amalga oshsin!' : 'Avval bir tilak tila!';
+    prompt.textContent = done
+      ? t('Tilaging amalga oshsin!', 'May your wish come true!')
+      : t('Avval bir tilak tila!', 'Make a wish first!');
     relight.hidden = gift.hidden = !done;
     blow.hidden = done;
     if (focus) (done ? gift : blow).focus({ preventScroll: true });
@@ -244,7 +256,7 @@
   gardenLoader.observe(garden);
   const wish = $('#wish-message'),
     views = [...document.querySelectorAll('.view')];
-  const wishes = [
+  const uzWishes = [
     wish.textContent.trim().replace(/\s+/g, ' '),
     'Bugun shunaqangi ko‘p kulginki, kechga borib yonoqlaring og‘rib qolsin!',
     'Yoningda hazilingni yarim gapdan tushunadigan do‘stlaring doim bo‘lsin.',
@@ -270,14 +282,54 @@
     'Kelasi dekabrgacha telefoning yaxshi kunlarning suratlariga to‘lib ketsin.',
     'Va eng asosiysi, bugun shamlarni o‘chirishdan oldin ichingda tilagan o‘sha tilaging amalga oshsin!',
   ];
+  const enWishes = [
+    'May this be the year your “someday” plans turn into “I did it!”',
+    'I hope you laugh so much today that your cheeks hurt by dinner!',
+    'May you always have friends who start laughing halfway through your jokes.',
+    'Here’s to good health, peace of mind and a really good night’s sleep.',
+    'May you come home from new cities with stories that still make you laugh years later.',
+    'I hope you get to sing your favorite song live with thousands of other fans.',
+    'May you have plenty of days when you look at all your hard work and think, “Worth it!”',
+    'Even on your busiest weeks, I hope you find time for something you love.',
+    'May you love the very first photo every time someone takes your picture!',
+    'Trust yourself when the big decisions come. I hope the road you choose leads somewhere wonderful.',
+    'I hope an ordinary Tuesday brings you some unexpectedly great news.',
+    'Here’s to long talks with old friends where you lose track of time.',
+    'When an opportunity as rare as a blue rose comes along, I hope you go for it.',
+    'May every spring bring you an armful of your favorite pink flowers.',
+    'Whatever you try next, may you have people in your corner who believe in you.',
+    'I hope your mornings start with a good mood and time to enjoy a cup of tea.',
+    'I hope you discover a talent you never knew you had.',
+    'May you surprise yourself with how many dreams you get to check off your list.',
+    'May your ride arrive in minutes and your headphones never run out of battery!',
+    'Here’s to a happy home, a full table and good company.',
+    'When plans change, may you stumble on something even better.',
+    'I hope you spend your holidays in beautiful places with people who make you laugh.',
+    'May your phone be full of photos of good days by next December.',
+    'Most of all, I hope the wish you made before blowing out the candles comes true!',
+  ];
   let index = 0;
+  function currentWish() {
+    return t(uzWishes, enWishes)[index];
+  }
+  // Let CSS size the carousel once, even when a longer wish is selected.
+  const reserve = document.createElement('div');
+  reserve.className = 'measure';
+  reserve.setAttribute('aria-hidden', 'true');
+  for (const message of [...uzWishes, ...enWishes]) {
+    const sample = document.createElement('p');
+    sample.textContent = message;
+    reserve.append(sample);
+  }
+  wish.parentElement.append(reserve);
+  const wishCount = uzWishes.length;
   function turn(step) {
-    index = (index + step + wishes.length) % wishes.length;
-    wish.textContent = wishes[index];
+    index = (index + step + wishCount) % wishCount;
+    wish.textContent = currentWish();
     if (!reduce.matches)
       wish.animate?.(
         [
-          { opacity: 0.12, transform: 'translateX(' + step * 19 + 'px)' },
+          { opacity: 0.12, transform: 'translateX(' + Math.sign(step) * 19 + 'px)' },
           { opacity: 1, transform: 'translateX(0)' },
         ],
         { duration: 320, easing: 'ease-out' },
@@ -292,13 +344,21 @@
   const slider = $('.slider');
   let swipe = null;
   slider.addEventListener('pointerdown', (e) => {
-    if (e.target.closest('button')) return;
-    swipe = { x: e.clientX, y: e.clientY };
-    slider.setPointerCapture(e.pointerId);
+    swipe = null;
+    if (!e.isPrimary || e.button !== 0 || e.target.closest('button')) return;
+    swipe = { id: e.pointerId, x: e.clientX, y: e.clientY };
+    if (e.pointerType === 'mouse') slider.setPointerCapture(e.pointerId);
   });
-  slider.addEventListener('pointercancel', () => (swipe = null));
+  slider.addEventListener('pointermove', (e) => {
+    if (swipe?.id !== e.pointerId) return;
+    const dx = Math.abs(e.clientX - swipe.x);
+    const dy = Math.abs(e.clientY - swipe.y);
+    if (dy > 8 && dy >= dx) swipe = null;
+  });
+  for (const event of ['pointercancel', 'lostpointercapture'])
+    slider.addEventListener(event, () => (swipe = null));
   slider.addEventListener('pointerup', (e) => {
-    if (!swipe) return;
+    if (swipe?.id !== e.pointerId) return;
     const dx = e.clientX - swipe.x,
       dy = e.clientY - swipe.y;
     if (Math.abs(dx) > Math.max(35, Math.abs(dy) * 1.3)) turn(dx < 0 ? 1 : -1);
@@ -313,6 +373,7 @@
   $('.again').addEventListener('click', () => {
     setAll(true);
     turn(-index);
+    played = 0;
   });
   const intro = $('.overture'),
     stage = $('.stage'),
@@ -330,7 +391,8 @@
     cx = 0,
     cy = 0,
     unit = 1,
-    range = 1,
+    range = 0,
+    played = 0,
     frame = 0,
     previous = 0;
   let auto = null,
@@ -342,6 +404,9 @@
   const pointer = { x: 0, y: 0, active: false };
   let wave = null;
   function resize() {
+    // Mobile address bars can trigger resize without changing the stage.
+    range = Math.max(0, intro.offsetHeight - stage.clientHeight);
+    if (width === stage.clientWidth && height === stage.clientHeight) return;
     width = stage.clientWidth;
     height = stage.clientHeight;
     const pixel = Math.min(devicePixelRatio || 1, width < 720 ? 1.55 : 1.8);
@@ -351,8 +416,6 @@
     cx = width / 2;
     cy = height * (width / height < 0.8 ? 0.513 : 0.534);
     unit = Math.min(height * 0.00144, width * 0.00186, 1.52);
-    range = Math.max(1, intro.offsetHeight - height);
-    updateSlides();
     request();
   }
   // Lay out a connected script in an offscreen mask, including its long swashes.
@@ -657,145 +720,245 @@
     ctx.restore();
     ctx.globalAlpha = 1;
   }
+  function progress() {
+    const scrolled = range ? clamp((scrollY - intro.offsetTop) / range) : 0;
+    return reduce.matches ? 0 : Math.max(played, scrolled);
+  }
   function pointerAt(e) {
     const rect = canvas.getBoundingClientRect();
-    const p = clamp((scrollY - intro.offsetTop) / range);
     pointer.x = (e.clientX - rect.left - cx) / unit;
-    pointer.y = (e.clientY - rect.top - cy + smooth(0.01, 0.39, p) * 0.038 * height) / unit;
-    pointer.active = !reduce.matches;
+    pointer.y =
+      (e.clientY - rect.top - cy + smooth(0.01, 0.39, progress()) * 0.038 * height) / unit;
+    pointer.active = !reduce.matches && e.pointerType === 'mouse';
     canvas.style.cursor =
       Math.abs(pointer.x) < 180 && Math.abs(pointer.y) < 110 ? 'pointer' : 'default';
     request();
   }
-  canvas.addEventListener('pointermove', pointerAt);
-  canvas.addEventListener('pointerdown', (e) => {
-    pointerAt(e);
-    if (!reduce.matches) wave = { x: pointer.x, y: pointer.y, time: performance.now() };
+  let tap = null;
+  canvas.addEventListener('pointermove', (e) => {
+    if (tap && Math.hypot(e.clientX - tap.x, e.clientY - tap.y) > 9) tap = null;
+    if (e.pointerType === 'mouse') pointerAt(e);
   });
-  for (const event of ['pointerleave', 'pointercancel', 'pointerup'])
-    canvas.addEventListener(event, () => {
-      pointer.active = false;
-    });
-  canvas.addEventListener('click', () => {
+  canvas.addEventListener('pointerdown', (e) => {
+    tap = e.isPrimary && !auto ? { x: e.clientX, y: e.clientY, id: e.pointerId } : null;
+  });
+  canvas.addEventListener('pointerup', (e) => {
+    if (tap?.id !== e.pointerId) return;
+    const distance = Math.hypot(e.clientX - tap.x, e.clientY - tap.y);
+    tap = null;
+    if (distance > 9) return;
+    pointerAt(e);
+    pointer.active = false;
+    if (!reduce.matches) wave = { x: pointer.x, y: pointer.y, time: performance.now() };
     if (canvas.style.cursor === 'pointer' && !auto) begin();
   });
+  for (const event of ['pointercancel', 'pointerleave']) {
+    canvas.addEventListener(event, () => {
+      pointer.active = false;
+      tap = null;
+    });
+  }
 
-  // Both touch scrolling and the timed opening use this same reversible timeline.
+  // Animate the envelope in place. Never drive the scroll position on animation frames.
+  function goTo(target) {
+    cancel();
+    target.setAttribute('tabindex', '-1');
+    target.focus({ preventScroll: true });
+    target.scrollIntoView({ behavior: reduce.matches ? 'instant' : 'smooth', block: 'start' });
+  }
   function begin() {
     startMusic();
     if (auto) {
       cancel();
       return;
     }
-    if (reduce.matches) {
-      letter.scrollIntoView();
+    if (reduce.matches || progress() > 0.81) {
+      goTo(letter);
       return;
     }
-    const from = scrollY;
-    const to = letter.offsetTop;
-    document.documentElement.classList.add('opening');
-    auto = {
-      start: performance.now(),
-      from,
-      to,
-      duration: Math.max(650, (5550 * (to - from)) / (to - intro.offsetTop)),
-    };
+    const from = progress();
+    auto = { start: performance.now(), from, duration: 4400 * (1 - from), scroll: scrollY };
     pointer.active = false;
     request();
   }
   open.onclick = begin;
   function cancel() {
-    if (auto) {
-      auto = null;
-      document.documentElement.classList.remove('opening');
-      phase = -1;
-      request();
-    }
+    if (!auto) return;
+    auto = null;
+    phase = -1;
+    request();
   }
   addEventListener('wheel', cancel, { passive: true });
   addEventListener(
-    'touchstart',
+    'pointerdown',
     (e) => {
-      if (e.target !== open && !e.target.closest('.music')) cancel();
+      if (e.target !== open && !e.target.closest('.controls')) cancel();
     },
     { passive: true },
   );
+  addEventListener('touchmove', cancel, { passive: true });
   addEventListener('keydown', (e) => {
-    if (['ArrowDown', 'ArrowUp', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(e.key))
+    if (
+      ['ArrowDown', 'ArrowUp', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(e.key) &&
+      !e.target.closest('button')
+    )
       cancel();
   });
   function request() {
-    if (!frame && !document.hidden) frame = requestAnimationFrame(render);
+    if (!frame && !document.hidden && visible) frame = requestAnimationFrame(render);
+  }
+  function showPhase(p) {
+    const nextPhase = auto ? 2 : p > 0.01 ? 1 : 0;
+    if (nextPhase !== phase) {
+      phase = nextPhase;
+      open.textContent = t(
+        ['Maktubni ochish', 'Davom etish', 'To‘xtatib turish'],
+        ['Open the letter', 'Continue', 'Pause'],
+      )[phase];
+    }
+    if (previousP === p) return;
+    previousP = p;
+    const fade = smooth(0, 0.13, p);
+    heading.style.opacity = 1 - fade;
+    heading.style.transform = 'translateY(' + -fade * 24 + 'px)';
+    caption.style.opacity = smooth(0.54, 0.61, p) * (1 - smooth(0.69, 0.75, p));
+    signature.style.opacity = smooth(0.82, 0.91, p);
+    $('.invitation').style.opacity = 1 - smooth(0.68, 0.84, p);
+    if (open.disabled !== p > 0.81) {
+      open.disabled = p > 0.81;
+      $('.hint').hidden = open.disabled;
+      signature.tabIndex = open.disabled ? 0 : -1;
+    }
   }
   function render(now) {
     frame = 0;
+    if (!visible || document.hidden) return;
     if (auto) {
-      const progress = clamp((now - auto.start) / auto.duration);
-      const value = progress * 0.77 + smooth(0, 1, progress) * 0.23;
-      window.scrollTo(0, mix(auto.from, auto.to, value));
-      if (progress >= 1) {
-        cancel();
-        letter.scrollIntoView({ behavior: 'instant' });
-      }
+      const elapsed = clamp((now - auto.start) / auto.duration);
+      played = mix(auto.from, 1, elapsed);
+      if (elapsed >= 1) goTo(letter);
     }
-    const p = reduce.matches ? 0 : clamp((scrollY - intro.offsetTop) / range);
-    if (visible) {
-      if (
-        !auto &&
-        !pointer.active &&
-        !wave &&
-        previousP === p &&
-        !reduce.matches &&
-        now - previous < 31 &&
-        now - birth > 1400
-      ) {
-        request();
-        return;
-      }
-      previousP = p;
-      const nextPhase = auto ? 2 : p > 0.01 ? 1 : 0;
-      if (nextPhase !== phase) {
-        phase = nextPhase;
-        open.textContent = ['Maktubni ochish', 'Davom etish', 'To‘xtatib turish'][phase];
-      }
-      const fade = smooth(0, 0.13, p);
-      heading.style.opacity = 1 - fade;
-      heading.style.transform = 'translateY(' + -fade * 24 + 'px)';
-      caption.style.opacity = smooth(0.54, 0.61, p) * (1 - smooth(0.69, 0.75, p));
-      signature.style.opacity = smooth(0.82, 0.91, p);
-      $('.invitation').style.opacity = 1 - smooth(0.68, 0.84, p);
-      if (open.disabled !== p > 0.81) {
-        open.disabled = p > 0.81;
-        $('.hint').hidden = open.disabled;
-        signature.tabIndex = open.disabled ? 0 : -1;
-      }
+    const p = progress();
+    if (
+      auto ||
+      pointer.active ||
+      wave ||
+      previousP !== p ||
+      reduce.matches ||
+      now - previous >= 31 ||
+      now - birth < 1400
+    ) {
+      showPhase(p);
       if (ready) drawParticles(now, p, previous ? now - previous : 16);
       previous = now;
     }
-    if (auto || (visible && !reduce.matches)) request();
-  }
-  function updateSlides() {
-    const rect = intro.getBoundingClientRect();
-    const inView = rect.top < innerHeight && rect.bottom > 0;
-    if (!visible && inView) birth = performance.now();
-    visible = inView;
-    if (visible || auto) request();
+    if (auto || !reduce.matches) request();
   }
   document.querySelectorAll('a[href^="#"]').forEach((a) =>
     a.addEventListener('click', (e) => {
       e.preventDefault();
-      cancel();
-      const target = $(a.hash);
-      target.scrollIntoView({ behavior: reduce.matches ? 'instant' : 'smooth' });
-      target.setAttribute('tabindex', '-1');
-      target.focus({ preventScroll: true });
+      goTo($(a.hash));
     }),
   );
-  addEventListener('scroll', updateSlides, { passive: true });
-  addEventListener('resize', resize);
-  document.addEventListener('visibilitychange', request);
-  reduce.addEventListener('change', resize);
+  new IntersectionObserver(
+    (entries) => {
+      const last = entries[entries.length - 1];
+      visible = last.isIntersecting && last.intersectionRatio > 0;
+      if (!visible) {
+        cancel();
+        played = 0;
+        pointer.active = false;
+        wave = null;
+        previousP = -1;
+      } else {
+        birth = performance.now();
+        request();
+      }
+    },
+    { threshold: 0.001 },
+  ).observe(intro);
+  addEventListener(
+    'scroll',
+    () => {
+      if (auto && Math.abs(scrollY - auto.scroll) > 2) cancel();
+    },
+    { passive: true },
+  );
+  const dimensions = new ResizeObserver(resize);
+  dimensions.observe(stage);
+  dimensions.observe(intro);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) cancel();
+    else request();
+  });
+  reduce.addEventListener('change', () => {
+    cancel();
+    played = 0;
+    resize();
+    request();
+  });
   resize();
+
+  // Keep the Uzbek source copy in HTML. Swap just the text, preserving controls and icons.
+  const textPairs = [...document.querySelectorAll('[data-en]')].map((node) => [
+    node,
+    node.textContent,
+  ]);
+  const attributes = [];
+  for (const [attribute, translation] of [
+    ['aria-label', 'data-en-label'],
+    ['alt', 'data-en-alt'],
+  ]) {
+    document
+      .querySelectorAll('[' + translation + ']')
+      .forEach((node) =>
+        attributes.push([
+          node,
+          attribute,
+          node.getAttribute(attribute),
+          node.getAttribute(translation),
+        ]),
+      );
+  }
+  const pageTitle = document.title;
+  const description = $('meta[name=description]');
+  const originalDescription = description.content;
+  function useLanguage(en) {
+    english = en;
+    document.documentElement.lang = t('uz', 'en');
+    document.title = t(pageTitle, 'Happy Birthday, Charos! · December 24');
+    description.content = t(
+      originalDescription,
+      'A birthday cake, 24 wishes and a letter from a friend for December 24.',
+    );
+    language.title = t('English', 'O‘zbekcha');
+    language.setAttribute('aria-label', t('Ingliz tiliga o‘tish', 'Switch to Uzbek'));
+    const label = language.querySelector('span');
+    label.textContent = t('EN', 'UZ');
+    label.lang = t('en', 'uz');
+    for (const [node, uz] of textPairs) node.textContent = t(uz, node.dataset.en);
+    for (const [node, attr, uz, translation] of attributes)
+      node.setAttribute(attr, t(uz, translation));
+    slider.setAttribute('aria-roledescription', t('Karusel', 'Carousel'));
+    wish.textContent = currentWish();
+    candles.forEach((el, i) => light(i, !el.classList.contains('out')));
+    showCakeState();
+    status.textContent = '';
+    audioState();
+    phase = -1;
+    showPhase(progress());
+  }
+  language.onclick = () => {
+    useLanguage(!english);
+    try {
+      localStorage.setItem('charos-language', document.documentElement.lang);
+    } catch {}
+  };
+  let savedLanguage;
+  try {
+    savedLanguage = localStorage.getItem('charos-language');
+  } catch {}
+  useLanguage(savedLanguage === 'en');
   const loader = new IntersectionObserver(
     (entries) => {
       if (!entries.some((e) => e.isIntersecting)) return;

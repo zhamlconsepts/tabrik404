@@ -24,28 +24,44 @@
     <script defer src="surprise.js"></script>
   </head>
   <body>
-    <div class="music">
-      <audio id="player" preload="none" src="media/song-1.m4a"></audio>
-      <button id="play" type="button" aria-label="Musiqani yoqish" aria-pressed="false">
-        <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-        <span id="music-text">Musiqa</span>
+    <div class="controls">
+      <button id="language" type="button" aria-label="Ingliz tiliga o‘tish" title="English">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="9.5" />
+          <ellipse cx="12" cy="12" rx="4" ry="9.5" />
+          <path d="M2.5 12h19" />
+        </svg>
+        <span lang="en">EN</span>
       </button>
-      <button id="next" type="button" hidden aria-label="Keyingi qo‘shiq">
-        <span aria-hidden="true"></span>
-      </button>
-      <span class="status" role="status"></span>
+      <div class="music">
+        <audio id="player" preload="none" src="media/song-1.m4a"></audio>
+        <button id="play" type="button" aria-label="Musiqani yoqish" aria-pressed="false">
+          <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+          <span id="music-text">Musiqa</span><span id="track-number" hidden></span>
+        </button>
+        <button
+          id="next"
+          type="button"
+          hidden
+          aria-label="Keyingi qo‘shiq"
+          data-en-label="Next song"
+        >
+          <span aria-hidden="true"></span>
+        </button>
+        <span class="status" role="status"></span>
+      </div>
     </div>
 
     <canvas id="confetti" aria-hidden="true"></canvas>
     <main>
-      <section id="top" class="party" aria-label="24-dekabr">
+      <section id="top" class="party" aria-label="24-dekabr" data-en-label="December 24">
         <div class="date">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path
               d="M2 21h20M4 21v-8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8M4 15q2 3 4 0 2 3 4 0 2 3 4 0 2 3 4 0M7 11V8m5 3V7m5 4V8"
             />
             <path d="m7 5 .4-1.1M12 4l.4-1.2M17 5l.4-1.1" stroke="#ce7740" stroke-width="2" /></svg
-          ><time datetime="12-24">24-dekabr</time>
+          ><time datetime="12-24" data-en="24 December">24-dekabr</time>
         </div>
         <div class="decor" aria-hidden="true">
           <img src="media/pink-balloon.webp" class="prop p0" alt="" draggable="false" />
@@ -59,13 +75,17 @@
           <div id="foil"></div>
         </div>
         <div class="headliner">
-          <h1>Tug‘ilgan kuning<br />muborak,<span>Charos!</span></h1>
+          <h1>
+            <b data-en="Happy">Tug‘ilgan kuning</b><br /><b data-en="Birthday,">muborak,</b
+            ><span>Charos!</span>
+          </h1>
           <div class="cake-stage">
             <div class="plate-shadow"></div>
             <div
               class="dessert"
               role="img"
               aria-label="Ko‘k va pushti atirgullar bilan bezatilgan ikki qavatli tort"
+              data-en-label="Two-tier cake with blue and pink roses"
             >
               <img
                 class="stand"
@@ -95,7 +115,12 @@
                 fetchpriority="high"
               />
             </div>
-            <div class="candles" role="group" aria-label="Tortdagi shamlar">
+            <div
+              class="candles"
+              role="group"
+              aria-label="Tortdagi shamlar"
+              data-en-label="Birthday candles"
+            >
               <button class="candle" type="button" aria-label="1-shamni o‘chirish">
                 <i class="wax"><i class="flame"></i></i>
               </button>
@@ -120,9 +145,14 @@
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M3 8h9a3 3 0 1 0-3-3M2 12h17a3 3 0 1 0-3-3M4 16h10a3 3 0 1 1-3 3" />
                 </svg>
-                Shamlarni o‘chirish
+                <span data-en="Blow out the candles">Shamlarni o‘chirish</span>
               </button>
-              <button id="relight" aria-label="Shamlarni qayta yoqish" hidden>
+              <button
+                id="relight"
+                aria-label="Shamlarni qayta yoqish"
+                data-en-label="Relight the candles"
+                hidden
+              >
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M3 11a9 9 0 1 1 2 7M3 4v7h7" />
                 </svg>
@@ -134,16 +164,20 @@
                     d="M5 12v9h14v-9m-7-4v13m0-13c-1-7-7-7-7-3 0 3 3 3 7 3 4 0 7 0 7-3 0-4-6-4-7 3Z"
                   />
                 </svg>
-                Sovg‘ani ochish</a
+                <span data-en="Open your gift">Sovg‘ani ochish</span></a
               >
             </div>
           </div>
         </div>
-        <a class="down" href="#tilaklar" aria-label="Tilaklarga o‘tish"
+        <a
+          class="down"
+          href="#tilaklar"
+          aria-label="Tilaklarga o‘tish"
+          data-en-label="Go to the wishes"
           ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8.5 12 15.5 19 8.5" /></svg
         ></a>
       </section>
-      <section id="tilaklar" class="garden" aria-label="24 ta tilak">
+      <section id="tilaklar" class="garden" aria-label="24 ta tilak" data-en-label="24 wishes">
         <div class="collection">
           <div class="art">
             <div
@@ -152,8 +186,14 @@
               tabindex="0"
               role="group"
               aria-label="Ko‘k atirgul. Aylantirish uchun yon tomonga suring yoki chap va o‘ng tugmalardan foydalaning."
+              data-en-label="Blue rose. Drag sideways or use the arrow keys to rotate."
             >
-              <img loading="lazy" src="media/rose.webp" alt="Ko‘k atirgul" />
+              <img
+                loading="lazy"
+                src="media/rose.webp"
+                alt="Ko‘k atirgul"
+                data-en-alt="Blue rose"
+              />
             </div>
             <div
               class="view"
@@ -162,8 +202,14 @@
               tabindex="0"
               role="group"
               aria-label="Pushti atirgul. Gulni aylantirish uchun yon tomonga suring."
+              data-en-label="Pink rose. Drag sideways to rotate."
             >
-              <img loading="lazy" src="media/pink.webp" alt="Pushti atirgul" />
+              <img
+                loading="lazy"
+                src="media/pink.webp"
+                alt="Pushti atirgul"
+                data-en-alt="Pink rose"
+              />
             </div>
             <div
               class="view"
@@ -172,22 +218,29 @@
               tabindex="0"
               role="group"
               aria-label="Ko‘k atirgul va pari. Aylantirish uchun yon tomonga suring."
+              data-en-label="Fairy on a blue rose. Drag sideways to rotate."
             >
-              <img loading="lazy" src="media/fairy.webp" alt="Ko‘k atirgulga qo‘ngan pari" />
+              <img
+                loading="lazy"
+                src="media/fairy.webp"
+                alt="Ko‘k atirgulga qo‘ngan pari"
+                data-en-alt="Fairy perched on a blue rose"
+              />
             </div>
             <p class="gesture">
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M3 10c2-5 16-5 18 0 2 6-11 7-16 4m0 0 1 4m-1-4 4-1" />
               </svg>
-              Gulni barmog‘ing bilan aylantir
+              <span data-en="Drag the flower to turn it">Gulni barmog‘ing bilan aylantir</span>
             </p>
           </div>
           <div class="wishes">
-            <h2>24 ta <em>tilak</em></h2>
+            <h2><b data-en="24">24 ta</b> <em data-en="wishes">tilak</em></h2>
             <div
               class="slider"
               role="region"
               aria-label="Tilaklarni varaqlash"
+              data-en-label="Browse wishes"
               aria-roledescription="Karusel"
             >
               <div class="wish-text" aria-live="polite" aria-atomic="true">
@@ -197,13 +250,13 @@
                 </p>
               </div>
               <div class="switch">
-                <button id="prev-wish" aria-label="Oldingi tilak">
+                <button id="prev-wish" aria-label="Oldingi tilak" data-en-label="Previous wish">
                   <svg viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M5 12h14m-6-6 6 6-6 6" />
                   </svg>
                 </button>
                 <span id="counter">01 <small>/ 24</small></span>
-                <button id="next-wish" aria-label="Keyingi tilak">
+                <button id="next-wish" aria-label="Keyingi tilak" data-en-label="Next wish">
                   <svg viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M5 12h14m-6-6 6 6-6 6" />
                   </svg>
@@ -215,52 +268,68 @@
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M12 3v12m-5-5 5 5 5-5m-14 6v3q0 2 2 2h14q2 0 2-2v-3" />
                 </svg>
-                Tilakni saqlash
+                <span data-en="Save this wish">Tilakni saqlash</span>
               </button>
               <a href="#xat" class="pill"
                 ><svg viewBox="0 0 24 24" aria-hidden="true">
                   <rect x="2" y="5" width="20" height="14" rx="3" />
                   <path d="m3 7 9 6 9-6" />
                 </svg>
-                Tabrik xati</a
+                <span data-en="Your letter">Tabrik xati</span></a
               >
             </div>
           </div>
         </div>
       </section>
-      <section class="overture" id="xat" aria-label="Nuqtalardan yozilgan maktub">
+      <section
+        class="overture"
+        id="xat"
+        aria-label="Nuqtalardan yozilgan maktub"
+        data-en-label="A letter made of stardust"
+      >
         <div class="stage">
-          <h2 class="heading">Charosga maktub</h2>
+          <h2 class="heading" data-en="A letter for Charos">Charosga maktub</h2>
           <canvas id="dust" aria-hidden="true"></canvas>
-          <div class="name-caption">Tug‘ilgan kuning muborak!</div>
+          <div class="name-caption" data-en="Happy birthday!">Tug‘ilgan kuning muborak!</div>
           <a class="rose-caption" href="#maktub" tabindex="-1"
-            >Xatni o‘qish
+            ><span data-en="Read the letter">Xatni o‘qish</span>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg
           ></a>
           <div class="invitation">
             <button id="unseal" class="pill" type="button">Maktubni ochish</button>
-            <a class="hint" href="#maktub">Darhol o‘qish</a>
+            <a class="hint" data-en="Skip to the letter" href="#maktub">Darhol o‘qish</a>
           </div>
         </div>
       </section>
       <section class="letter" id="maktub">
         <article>
-          <p class="stamp">✦ &nbsp; 24-dekabr &nbsp; ✦</p>
-          <h2>Salom, Charos!</h2>
-          <p>
+          <p class="stamp" data-en="✦  24 December  ✦">✦ &nbsp; 24-dekabr &nbsp; ✦</p>
+          <h2 data-en="Hi, Charos!">Salom, Charos!</h2>
+          <p
+            data-en="Here’s the best part about December. While everyone else is getting ready for New Year’s, you get an extra celebration. Today, the biggest slice of cake is yours!"
+          >
             Dekabrning yaxshi bir tomoni bor. Hamma Yangi yilga tayyorlanayotgan paytda sening yana
             bitta bayraming bor. Bugun tortning eng katta bo‘lagi seniki!
           </p>
-          <p class="dedication">Tug‘ilgan kuning muborak, Babysita!</p>
-          <p>
+          <p class="dedication" data-en="Happy birthday, Babysita!">
+            Tug‘ilgan kuning muborak, Babysita!
+          </p>
+          <p
+            data-en="I wish you good health, peace of mind and plenty of luck. I hope you’re always surrounded by friends who get you and cheer for your wins as if they were their own."
+          >
             Senga mustahkam sog‘lik, ko‘ngil xotirjamligi va omad tilayman. Yoningda seni
             tushunadigan, yutuqlaringdan o‘zingdek quvonadigan do‘stlaring ko‘p bo‘lsin.
           </p>
-          <p>
+          <p
+            data-en="When December 24 comes around again, I hope you look back and think, “Wow, I really did all that!”"
+          >
             Kelasi 24-dekabrda bu yilni eslab, «Qancha zo‘r ishlar qilibman-a!» deb o‘zingdan
             faxrlanib o‘tirishingni tilayman.
           </p>
-          <p class="closing">Bayraming zo‘r o‘tsin!</p>
+          <p class="closing">
+            <span data-en="Enjoy your day!">Bayraming zo‘r o‘tsin!</span
+            ><span class="from" data-en="From Umid">Umiddan</span>
+          </p>
           <div class="row">
             <button id="celebrate" class="pill">
               <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -268,23 +337,27 @@
                   d="m4 12 2.1 5.9L12 20l-10 2Zm0 0c2-4 12 6 8 8M13 3q3 3-1 7m3 2 5-5m-2 8q3-1 4 2M6 3l1 2m13-3v2m2 6h-1"
                 />
               </svg>
-              Bayram salyuti</button
+              <span data-en="Fireworks">Bayram salyuti</span></button
             ><a class="again" href="#top"
               ><svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M3 11a9 9 0 1 1 2 7M3 4v7h7" />
               </svg>
-              Qayta ko‘rish</a
+              <span data-en="Start over">Qayta ko‘rish</span></a
             >
           </div>
         </article>
       </section>
     </main>
-    <dialog id="keepsake" aria-label="Tilak yozilgan tabriknoma">
-      <img id="preview" alt="Charos uchun tabriknoma" />
+    <dialog
+      id="keepsake"
+      aria-label="Tilak yozilgan tabriknoma"
+      data-en-label="Birthday card with your wish"
+    >
+      <img id="preview" alt="Charos uchun tabriknoma" data-en-alt="Birthday card for Charos" />
       <p id="card-status" role="status"></p>
       <div class="row">
-        <button id="dismiss" class="save">Yopish</button>
-        <a class="pill" id="download" hidden download>Yuklab olish</a>
+        <button id="dismiss" data-en="Close" class="save">Yopish</button>
+        <a class="pill" id="download" data-en="Download" hidden download>Yuklab olish</a>
       </div>
     </dialog>
     <script defer src="postcard.js"></script>

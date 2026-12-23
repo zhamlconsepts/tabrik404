@@ -1,6 +1,7 @@
 // Render the selected wish locally. A second tap downloads the finished image on mobile.
 (() => {
   const get = (id) => document.getElementById(id);
+  const t = (uz, en) => (document.documentElement.lang === 'en' ? en : uz);
   const modal = get('keepsake'),
     download = get('download'),
     status = get('card-status'),
@@ -21,9 +22,9 @@
     c.textAlign = 'center';
     c.fillStyle = '#243f77';
     c.font = '500 32px DM, sans-serif';
-    c.fillText('2 4   D E K A B R', 540, 105);
+    c.fillText(t('2 4   D E K A B R', 'D E C E M B E R   2 4'), 540, 105);
     c.font = '600 76px Cormorant, Georgia, serif';
-    c.fillText('Tug‘ilgan kuning muborak,', 540, 226, 950);
+    c.fillText(t('Tug‘ilgan kuning muborak,', 'Happy Birthday,'), 540, 226, 950);
     c.fillStyle = '#c44775';
     c.font = '176px Vibes, cursive';
     c.fillText('Charos!', 513, 409, 730);
@@ -95,7 +96,7 @@
   async function create() {
     const request = ++generation;
     download.hidden = preview.hidden = true;
-    status.textContent = 'Tabriknoma tayyorlanyapti…';
+    status.textContent = t('Tabriknoma tayyorlanyapti…', 'Preparing your card…');
     modal.showModal();
     try {
       await Promise.all([
@@ -108,15 +109,18 @@
       if (request !== generation || !modal.open) return;
       currentUrl = URL.createObjectURL(blob);
       preview.src = download.href = currentUrl;
-      download.download = 'Charos-24-dekabr-' + get('counter').firstChild.data.trim() + '.png';
+      download.download =
+        t('Charos-24-dekabr-', 'Charos-December-24-') +
+        get('counter').firstChild.data.trim() +
+        '.png';
       preview.hidden = download.hidden = false;
       status.textContent = '';
     } catch {
       if (request === generation)
-        status.textContent =
-          location.protocol === 'file:'
-            ? 'Tilakni saqlash uchun saytni havola orqali oching.'
-            : 'Rasm tayyorlanmadi. Qayta urinib ko‘ring.';
+        status.textContent = t(
+          'Rasm tayyorlanmadi. Qayta urinib ko‘ring.',
+          'Couldn’t create your card. Please try again.',
+        );
     }
   }
   if (!modal.showModal || location.protocol === 'file:') {

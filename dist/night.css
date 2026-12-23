@@ -37,13 +37,10 @@
 html {
   background: #d7e9fb;
   scrollbar-width: none;
-  scroll-snap-type: y proximity;
+  overscroll-behavior-y: none;
 }
 html::-webkit-scrollbar {
   display: none;
-}
-html.opening {
-  scroll-snap-type: none;
 }
 section:focus {
   outline: 0;
@@ -107,11 +104,17 @@ h2 {
 #confetti:not(.active) {
   display: none;
 }
-.music {
+.controls {
   position: fixed;
   z-index: 9;
   top: var(--bar);
   right: var(--side);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+#language,
+.music {
   display: flex;
   align-items: center;
   gap: 2px;
@@ -119,6 +122,28 @@ h2 {
   backdrop-filter: blur(14px);
   border-radius: 100px;
   box-shadow: 0 2px 24px rgba(43, 70, 122, 0.1);
+}
+#language {
+  min-height: 44px;
+  min-width: 44px;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 14px;
+  color: #223d7f;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+#language:hover {
+  background: white;
+}
+#language svg {
+  stroke-width: 1.6;
+}
+#track-number {
+  font-variant-numeric: tabular-nums;
+}
+#play {
+  gap: 7px;
 }
 .music button {
   display: flex;
@@ -313,7 +338,6 @@ section {
   display: grid;
   place-items: center;
   overflow: clip;
-  scroll-snap-align: start;
 }
 .party {
   isolation: isolate;
@@ -335,12 +359,21 @@ section {
   row-gap: clamp(18px, 3.8svh, 50px);
 }
 h1 {
+  width: 100%;
   text-align: center;
   color: #1c3973;
   font: 600 min(6.25vw, 10.1svh, 6.65rem)/0.99 var(--serif);
   letter-spacing: -0.05em;
   align-self: end;
   animation: arrive 0.9s both;
+}
+h1 b,
+.wishes h2 b {
+  font-weight: inherit;
+}
+.wishes {
+  width: 100%;
+  min-width: 0;
 }
 h1 span {
   display: block;
@@ -824,7 +857,7 @@ h1 span:before {
 }
 .view {
   position: relative;
-  touch-action: pan-y;
+  touch-action: pan-y pinch-zoom;
   width: 100%;
   height: min(64svh, 42vw, 650px);
   cursor: grab;
@@ -890,18 +923,28 @@ h1 span:before {
   color: #bc4978;
 }
 .slider {
-  touch-action: pan-y;
+  touch-action: pan-y pinch-zoom;
   gap: 22px;
   margin: 18px auto 40px;
   width: 100%;
 }
 .wish-text {
+  width: 100%;
   font: 500 clamp(1.55rem, 2.04vw, 2.1rem)/1.32 var(--serif);
   display: grid;
   align-items: center;
   min-height: 5.3em;
   text-wrap: balance;
   user-select: none;
+}
+.wish-text > *,
+.measure > p {
+  grid-area: 1/1;
+}
+.wish-text .measure {
+  display: grid;
+  visibility: hidden;
+  pointer-events: none;
 }
 .switch {
   grid-auto-flow: column;
@@ -920,18 +963,27 @@ h1 span:before {
   rotate: 180deg;
 }
 .overture {
-  height: 225svh;
   background: linear-gradient(150deg, #142b59, #1b2250 52%, #402c53);
   color: #fff3df;
 }
 .stage {
-  position: sticky;
-  top: 0;
+  position: relative;
+  height: 100vh;
   height: 100svh;
   min-height: 330px;
   isolation: isolate;
   overflow: hidden;
   text-align: center;
+}
+/* Only a desktop pointer gets the longer, scroll-driven letter sequence. */
+@media (min-width: 801px) and (hover: hover) and (pointer: fine) and (not (any-pointer: coarse)) and (prefers-reduced-motion: no-preference) {
+  .overture {
+    height: 225svh;
+  }
+  .stage {
+    position: sticky;
+    top: 0;
+  }
 }
 .heading,
 .invitation,
@@ -953,7 +1005,7 @@ h1 span:before {
   inset: 0;
   width: 100%;
   height: 100%;
-  touch-action: pan-y;
+  touch-action: manipulation;
   z-index: 1;
 }
 .name-caption,
@@ -1041,6 +1093,13 @@ h1 span:before {
   font: 400 clamp(2.05rem, 3.2vw, 3.2rem)/1.3 var(--script);
   color: #f8cddd;
   margin: 30px auto;
+}
+.closing .from {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.72em;
+  color: #f2dce5;
+  transform: rotate(-4deg);
 }
 .again {
   min-height: 52px;
@@ -1295,7 +1354,40 @@ html:has(dialog[open]) {
     margin: 15px auto;
   }
 }
+@media (max-width: 480px) {
+  .controls {
+    gap: 6px;
+  }
+  #language {
+    min-height: 43px;
+    gap: 5px;
+    padding: 0 11px;
+    font-size: 0.78rem;
+  }
+  #play[aria-pressed='true'] #music-text {
+    display: none;
+  }
+  #play {
+    gap: 6px;
+    padding: 0 11px;
+    min-width: 44px;
+    justify-content: center;
+  }
+  .music #next {
+    padding: 0 9px 0 5px;
+  }
+}
 @media (max-width: 365px) {
+  #language svg,
+  #music-text {
+    display: none;
+  }
+  #language {
+    padding: 0 8px;
+  }
+  #play {
+    padding: 0 7px;
+  }
   .date {
     font-size: 0.71rem;
     gap: 5px;
@@ -1475,9 +1567,6 @@ html:has(dialog[open]) {
   *:after {
     animation: none !important;
     transition: none !important;
-  }
-  .overture {
-    height: 100svh;
   }
   .candle.out .flame {
     display: none;

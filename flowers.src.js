@@ -21,6 +21,7 @@ import {
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const mobile = matchMedia('(max-width: 720px)');
+const touch = matchMedia('(any-pointer: coarse), (max-width: 800px)');
 const loads = new Map();
 window.charosAsset = (name, parts) => loads.get(name)?.(parts);
 function readModel(name) {
@@ -239,7 +240,12 @@ function loadScene(host) {
       Math.abs(yaw - aimYaw) > 0.002 ||
       Math.abs(tilt - aimTilt) > 0.002 ||
       now - pulseStart < 850;
-    if (!moving && now - last < 31 && lastScroll === scrollY && !reduced.matches) {
+    if (
+      !moving &&
+      now - last < 31 &&
+      (touch.matches || lastScroll === scrollY) &&
+      !reduced.matches
+    ) {
       refresh();
       return;
     }
@@ -249,18 +255,21 @@ function loadScene(host) {
     yaw += (aimYaw - yaw) * k;
     tilt += (aimTilt - tilt) * k;
     uniforms.energy.value += (Number(engaged) - uniforms.energy.value) * k;
-    const box = host.getBoundingClientRect();
-    const phase = Math.max(
-      -1,
-      Math.min(1, (innerHeight * 0.5 - box.top - box.height * 0.5) / innerHeight),
-    );
+    let phase = 0;
+    if (!touch.matches && !reduced.matches) {
+      const box = host.getBoundingClientRect();
+      phase = Math.max(
+        -1,
+        Math.min(1, (innerHeight - box.top * 2 - box.height) / (2 * innerHeight)),
+      );
+    }
     const t = reduced.matches ? 0 : now * 0.001;
     garden.rotation.y = yaw + (reduced.matches ? 0 : Math.sin(t * 0.43) * 0.13 + phase * 0.63);
     garden.rotation.x = tilt + Math.sin(t * 0.54) * 0.035;
     garden.position.y = Math.sin(t * 0.78) * 0.035;
     uniforms.clockTime.value = t;
     uniforms.pulse.value = reduced.matches ? 2 : Math.min(2, (now - pulseStart) / 480);
-    if (scrollY !== lastScroll && !reduced.matches) {
+    if (!touch.matches && scrollY !== lastScroll && !reduced.matches) {
       uniforms.passing.value = phase * 2.25;
       lastScroll = scrollY;
     } else uniforms.passing.value += (-3 - uniforms.passing.value) * k * 0.23;
@@ -279,24 +288,57 @@ function loadScene(host) {
     refresh();
   }
   host.addEventListener('pointerdown', (e) => {
-    pointer(e);
-    pulseStart = performance.now();
-    drag = { x: e.clientX, y: e.clientY, yaw: aimYaw, tilt: aimTilt };
-    host.setPointerCapture(e.pointerId);
+    if (!e.isPrimary || e.button !== 0) return release();
+    const mouse = e.pointerType === 'mouse';
+    drag = {
+      id: e.pointerId,
+      x: e.clientX,
+      y: e.clientY,
+      yaw: aimYaw,
+      tilt: aimTilt,
+      active: mouse,
+    };
+    if (mouse) {
+      host.setPointerCapture(e.pointerId);
+      pointer(e);
+      pulseStart = performance.now();
+    }
   });
   host.addEventListener('pointermove', (e) => {
-    pointer(e);
-    if (drag) {
-      aimYaw = drag.yaw + (e.clientX - drag.x) * 0.012;
-      aimTilt = Math.max(-0.75, Math.min(0.75, drag.tilt + (e.clientY - drag.y) * 0.006));
+    if (!drag) {
+      if (e.pointerType === 'mouse') pointer(e);
+      return;
     }
+    if (drag.id !== e.pointerId) return;
+    const dx = e.clientX - drag.x,
+      dy = e.clientY - drag.y;
+    if (!drag.active) {
+      if (Math.hypot(dx, dy) < 9) return;
+      if (Math.abs(dx) < Math.abs(dy) * 1.3) return release();
+      drag.active = true;
+      pulseStart = performance.now();
+    }
+    pointer(e);
+    aimYaw = drag.yaw + dx * 0.012;
+    aimTilt = Math.max(-0.75, Math.min(0.75, drag.tilt + dy * 0.006));
   });
   function release() {
     drag = null;
     engaged = false;
     refresh();
   }
-  for (const event of ['pointerup', 'pointercancel', 'lostpointercapture', 'pointerleave'])
+  host.addEventListener('pointerup', (e) => {
+    if (
+      drag?.id === e.pointerId &&
+      !drag.active &&
+      Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 9
+    ) {
+      pointer(e);
+      pulseStart = performance.now();
+    }
+    release();
+  });
+  for (const event of ['pointercancel', 'lostpointercapture', 'pointerleave'])
     host.addEventListener(event, release);
   host.addEventListener('keydown', (e) => {
     if (['ArrowLeft', 'ArrowRight'].includes(e.key)) {
@@ -367,6 +409,5 @@ function loadScene(host) {
     refresh();
   }).observe(host);
   document.addEventListener('visibilitychange', refresh);
-  addEventListener('scroll', refresh, { passive: true });
 }
 document.querySelectorAll('.view').forEach(loadScene);
