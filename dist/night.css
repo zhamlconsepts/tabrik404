@@ -22,6 +22,7 @@
   font-display: swap;
 }
 :root {
+  --unit: 1vh;
   --blue: #2a4789;
   --ink: #213760;
   --pop: #2850a6;
@@ -36,6 +37,8 @@
 }
 html {
   background: #d7e9fb;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   scrollbar-width: none;
   overscroll-behavior-y: none;
 }
@@ -333,8 +336,7 @@ section {
 .party,
 .garden,
 .letter {
-  min-height: 100vh;
-  min-height: 100svh;
+  min-height: calc(100 * var(--unit));
   display: grid;
   place-items: center;
   overflow: clip;
@@ -356,13 +358,13 @@ section {
   align-items: center;
   justify-items: center;
   grid-template-rows: auto auto;
-  row-gap: clamp(18px, 3.8svh, 50px);
+  row-gap: clamp(18px, calc(3.8 * var(--unit)), 50px);
 }
 h1 {
   width: 100%;
   text-align: center;
   color: #1c3973;
-  font: 600 min(6.25vw, 10.1svh, 6.65rem)/0.99 var(--serif);
+  font: 600 min(6.25vw, calc(10.1 * var(--unit)), 6.65rem)/0.99 var(--serif);
   letter-spacing: -0.05em;
   align-self: end;
   animation: arrive 0.9s both;
@@ -431,7 +433,7 @@ h1 span:before {
 }
 .cake-stage {
   position: relative;
-  width: min(39vw, 59svh, 650px);
+  width: min(39vw, calc(59 * var(--unit)), 650px);
   aspect-ratio: 1/1.275;
   grid-column: 2;
   grid-row: 1/3;
@@ -737,20 +739,20 @@ h1 span:before {
   }
 }
 .p0 {
-  width: min(20vw, 32svh);
+  width: min(20vw, calc(32 * var(--unit)));
   right: -3.8%;
   top: 9%;
   transform: rotate(18deg);
 }
 .p1 {
-  width: min(19vw, 30svh);
+  width: min(19vw, calc(30 * var(--unit)));
   right: 4%;
   top: 23%;
   transform: rotate(-8deg);
   animation-delay: -1.9s;
 }
 .p2 {
-  width: min(10.5vw, 17svh);
+  width: min(10.5vw, calc(17 * var(--unit)));
   right: 1.2%;
   top: 39%;
   transform: rotate(15deg);
@@ -771,20 +773,20 @@ h1 span:before {
   animation-delay: -4.3s;
 }
 .p5 {
-  width: min(9vw, 14svh);
+  width: min(9vw, calc(14 * var(--unit)));
   top: 12%;
   left: 4.7%;
   transform: rotate(26deg);
 }
 .p6 {
-  width: min(8.8vw, 13svh);
+  width: min(8.8vw, calc(13 * var(--unit)));
   bottom: 10%;
   right: 3.2%;
   transform: rotate(-36deg);
   animation-delay: -5s;
 }
 .p7 {
-  width: min(7vw, 11svh);
+  width: min(7vw, calc(11 * var(--unit)));
   bottom: 6%;
   left: 44%;
   transform: rotate(42deg);
@@ -859,7 +861,7 @@ h1 span:before {
   position: relative;
   touch-action: pan-y pinch-zoom;
   width: 100%;
-  height: min(64svh, 42vw, 650px);
+  height: min(calc(64 * var(--unit)), 42vw, 650px);
   cursor: grab;
   user-select: none;
   animation: arrive 0.48s both;
@@ -968,8 +970,7 @@ h1 span:before {
 }
 .stage {
   position: relative;
-  height: 100vh;
-  height: 100svh;
+  height: calc(100 * var(--unit));
   min-height: 330px;
   isolation: isolate;
   overflow: hidden;
@@ -978,7 +979,7 @@ h1 span:before {
 /* Only a desktop pointer gets the longer, scroll-driven letter sequence. */
 @media (min-width: 801px) and (hover: hover) and (pointer: fine) and (not (any-pointer: coarse)) and (prefers-reduced-motion: no-preference) {
   .overture {
-    height: 225svh;
+    height: calc(225 * var(--unit));
   }
   .stage {
     position: sticky;
@@ -997,7 +998,7 @@ h1 span:before {
 }
 .heading {
   top: 14%;
-  font: 400 min(12svh, 10vw, 6rem)/1.24 var(--script);
+  font: 400 min(calc(12 * var(--unit)), 10vw, 6rem)/1.24 var(--script);
   color: #ffe4e8;
 }
 #dust {
@@ -1094,10 +1095,16 @@ h1 span:before {
   color: #f8cddd;
   margin: 30px auto;
 }
+.closing .gift-note {
+  display: block;
+  margin-top: 0.65rem;
+  font: 500 0.85rem/1.4 var(--ui);
+  color: #e3d7e8;
+}
 .closing .from {
   display: block;
   margin-top: 0.25rem;
-  font-size: 0.72em;
+  font-size: 0.78em;
   color: #f2dce5;
   transform: rotate(-4deg);
 }
@@ -1134,10 +1141,10 @@ h1 span:before {
     width: 100%;
     grid-template-columns: 1fr;
     grid-template-rows: auto auto auto;
-    gap: clamp(12px, 2.3svh, 32px);
+    gap: clamp(12px, calc(2.3 * var(--unit)), 32px);
   }
   h1 {
-    font-size: min(11.7vw, 6.7svh, 5rem);
+    font-size: min(11.7vw, calc(6.7 * var(--unit)), 5rem);
     line-height: 0.96;
   }
   h1 span {
@@ -1153,7 +1160,7 @@ h1 span:before {
   .cake-stage {
     grid-column: 1;
     grid-row: 2;
-    width: min(72vw, 37svh, 480px);
+    width: min(72vw, calc(37 * var(--unit)), 480px);
   }
   .actions {
     gap: 10px;
@@ -1224,7 +1231,7 @@ h1 span:before {
   }
   .view {
     width: min(100%, 470px);
-    height: min(42svh, 80vw, 480px);
+    height: min(calc(42 * var(--unit)), 80vw, 480px);
   }
   .gesture {
     font-size: 0.8rem;
@@ -1233,7 +1240,7 @@ h1 span:before {
     width: 100%;
   }
   .wishes h2 {
-    font-size: clamp(3rem, 7.2svh, 4.3rem);
+    font-size: clamp(3rem, calc(7.2 * var(--unit)), 4.3rem);
   }
   .slider {
     gap: 15px;
@@ -1271,7 +1278,7 @@ h1 span:before {
   }
   .heading {
     top: 19%;
-    font-size: min(10svh, 13vw);
+    font-size: min(calc(10 * var(--unit)), 13vw);
   }
 }
 .save {
@@ -1310,7 +1317,7 @@ html:has(dialog[open]) {
 #preview {
   display: block;
   border-radius: 16px;
-  max-height: 70svh;
+  max-height: calc(70 * var(--unit));
   max-width: 100%;
   margin: auto;
 }
@@ -1413,152 +1420,161 @@ html:has(dialog[open]) {
     font-size: 0.84rem;
   }
 }
-@media (max-height: 780px) and (orientation: portrait) {
-  :root {
-    --bar: max(8px, env(safe-area-inset-top));
-  }
-  .headliner {
-    gap: 1.7svh;
-  }
-  .cake-stage {
-    width: min(68vw, 35svh);
-  }
-  h1 {
-    font-size: 6.6svh;
-  }
-  .actions {
-    gap: 6px;
-  }
-  .pill {
-    min-height: 46px;
-  }
-  #prompt {
-    font-size: 0.87rem;
-  }
-  .view {
-    height: min(36svh, 78vw);
-  }
-  .slider,
-  .collection {
-    gap: 10px;
-  }
+/* The size categories come from the same stable height used by the sections. */
+:root:where(.compact) {
+  --bar: max(8px, env(safe-area-inset-top));
 }
-@media (max-height: 630px) and (orientation: portrait) {
-  .party {
-    padding: 55px 0 36px;
-  }
-  h1 {
-    font-size: 6.25svh;
-  }
-  .cake-stage {
-    width: 33.7svh;
-  }
-  .garden {
-    padding: 54px 5vw 22px;
-  }
-  .view {
-    height: 33svh;
-  }
-  .gesture {
-    font-size: 0.72rem;
-  }
-  .slider {
-    margin: 4px auto 14px;
-  }
-  .wishes h2 {
-    font-size: 2.5rem;
-  }
-  .wish-text {
-    font-size: 1.2rem;
-  }
-  .switch button {
-    width: 44px;
-    height: 44px;
-  }
+:where(.compact) .headliner {
+  gap: calc(1.7 * var(--unit));
 }
-@media (max-height: 490px) and (orientation: landscape) {
-  .wish-buttons > * {
-    font-size: 0.82rem;
-    gap: 7px;
-    min-height: 44px;
-    padding: 0 14px;
-  }
+:where(.compact) .cake-stage {
+  width: min(68vw, calc(35 * var(--unit)));
 }
-@media (max-height: 490px) and (orientation: landscape) {
-  :root {
-    --bar: 5px;
-    --side: 3vw;
+:where(.compact) h1 {
+  font-size: calc(6.6 * var(--unit));
+}
+:where(.compact) .actions {
+  gap: 6px;
+}
+:where(.compact) .pill {
+  min-height: 46px;
+}
+:where(.compact) #prompt {
+  font-size: 0.87rem;
+}
+:where(.compact) .view {
+  height: min(calc(36 * var(--unit)), 78vw);
+}
+:where(.compact) .slider,
+:where(.compact) .collection {
+  gap: 10px;
+}
+:where(.short) .party {
+  padding: 55px 0 36px;
+}
+:where(.short) h1 {
+  font-size: calc(6.25 * var(--unit));
+}
+:where(.short) .cake-stage {
+  width: calc(33.7 * var(--unit));
+}
+:where(.short) .garden {
+  padding: 54px 5vw 22px;
+}
+:where(.short) .view {
+  height: calc(33 * var(--unit));
+}
+:where(.short) .gesture {
+  font-size: 0.72rem;
+}
+:where(.short) .slider {
+  margin: 4px auto 14px;
+}
+:where(.short) .wishes h2 {
+  font-size: 2.5rem;
+}
+:where(.short) .wish-text {
+  font-size: 1.2rem;
+}
+:where(.short) .switch button {
+  width: 44px;
+  height: 44px;
+}
+:where(.wide) .wish-buttons > * {
+  font-size: 0.82rem;
+  gap: 7px;
+  min-height: 44px;
+  padding: 0 14px;
+}
+:root:where(.wide) {
+  --bar: 5px;
+  --side: 3vw;
+}
+:where(.wide) .party {
+  padding: 45px 0 34px;
+}
+:where(.wide) .headliner {
+  grid-template-columns: 53% 47%;
+  grid-template-rows: auto auto;
+  gap: 6px;
+}
+:where(.wide) .cake-stage {
+  grid-row: 1/3;
+  grid-column: 2;
+  width: calc(58 * var(--unit));
+}
+:where(.wide) h1 {
+  font-size: calc(9.5 * var(--unit));
+}
+:where(.wide) .actions {
+  gap: 4px;
+}
+:where(.wide) #prompt {
+  font-size: 0.83rem;
+}
+:where(.wide) .pill,
+:where(.wide) .music button,
+:where(.wide) .again,
+:where(.wide) .switch button {
+  min-height: 40px;
+  height: 40px;
+  font-size: 0.88rem;
+}
+:where(.wide) .date {
+  font-size: 0.78rem;
+}
+:where(.wide) .prop {
+  max-width: calc(22 * var(--unit));
+}
+:where(.wide) .p3,
+:where(.wide) .p4,
+:where(.wide) .p5,
+:where(.wide) .p7 {
+  display: none;
+}
+:where(.wide) .down {
+  bottom: 0;
+}
+:where(.wide) .collection {
+  grid-template-columns: 1fr 1.1fr;
+  gap: 12px;
+}
+:where(.wide) .view {
+  height: calc(62 * var(--unit));
+}
+:where(.wide) .garden {
+  padding: 55px 7vw 28px;
+}
+:where(.wide) .wishes h2 {
+  font-size: 2.4rem;
+}
+:where(.wide) .wish-text {
+  font-size: 1.18rem;
+}
+:where(.wide) .slider {
+  margin: 5px 0 12px;
+  gap: 7px;
+}
+:where(.wide) .heading {
+  top: 7%;
+}
+:where(.wide) .hint {
+  display: none;
+}
+@media (any-pointer: coarse), (max-width: 800px) {
+  #language,
+  .music {
+    backdrop-filter: none;
+    background: rgba(249, 250, 255, 0.93);
   }
-  .party {
-    padding: 45px 0 34px;
+  .controls {
+    transform: translateZ(0);
   }
-  .headliner {
-    grid-template-columns: 53% 47%;
-    grid-template-rows: auto auto;
-    gap: 6px;
-  }
-  .cake-stage {
-    grid-row: 1/3;
-    grid-column: 2;
-    width: 58svh;
-  }
-  h1 {
-    font-size: 9.5svh;
-  }
-  .actions {
-    gap: 4px;
-  }
-  #prompt {
-    font-size: 0.83rem;
-  }
-  .pill,
-  .music button,
-  .again,
-  .switch button {
-    min-height: 40px;
-    height: 40px;
-    font-size: 0.88rem;
-  }
-  .date {
-    font-size: 0.78rem;
-  }
-  .prop {
-    max-width: 22svh;
-  }
-  .p3,
-  .p4,
-  .p5,
-  .p7 {
-    display: none;
-  }
-  .down {
-    bottom: 0;
-  }
-  .collection {
-    grid-template-columns: 1fr 1.1fr;
-    gap: 12px;
-  }
-  .view {
-    height: 62svh;
-  }
-  .garden {
-    padding: 55px 7vw 28px;
-  }
-  .wishes h2 {
-    font-size: 2.4rem;
-  }
-  .wish-text {
-    font-size: 1.18rem;
-  }
-  .slider {
-    margin: 5px 0 12px;
-    gap: 7px;
-  }
-  .heading {
-    top: 7%;
-  }
-  .hint {
-    display: none;
+  .scrolling .prop,
+  .scrolling #foil i,
+  .scrolling .flame,
+  .scrolling .down {
+    animation-play-state: paused;
   }
 }
 @media (prefers-reduced-motion: reduce) {

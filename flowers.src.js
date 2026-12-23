@@ -23,6 +23,12 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const mobile = matchMedia('(max-width: 720px)');
 const touch = matchMedia('(any-pointer: coarse), (max-width: 800px)');
 const loads = new Map();
+const scrolling = () => document.documentElement.classList.contains('scrolling');
+function afterPan() {
+  return new Promise((resolve) =>
+    document.addEventListener('charos:idle', resolve, { once: true }),
+  );
+}
 window.charosAsset = (name, parts) => loads.get(name)?.(parts);
 function readModel(name) {
   return new Promise((resolve, reject) => {
@@ -164,6 +170,7 @@ async function buildModel(name, uniforms) {
   const group = new Group();
   const density = mobile.matches ? 8500 : 15500;
   for (const [index, p] of parts.entries()) {
+    if (scrolling()) await afterPan();
     const encoded = decode(p.p, Uint16Array);
     const positions = new Float32Array(encoded.length);
     for (let j = 0; j < positions.length; j++)
@@ -174,6 +181,7 @@ async function buildModel(name, uniforms) {
     geometry.setIndex(new BufferAttribute(decode(p.idx, Uint32Array), 1));
     geometry.computeVertexNormals();
     const texture = await new TextureLoader().loadAsync(p.tex);
+    if (scrolling()) await afterPan();
     texture.flipY = false;
     texture.colorSpace = SRGBColorSpace;
     const number = name === 'blue' && index !== 1 ? 1400 : density;
@@ -219,6 +227,7 @@ function loadScene(host) {
     ready = false,
     frame = 0,
     last = 0,
+    motionTime = 0,
     lastScroll = scrollY,
     pulseStart = -2000;
   const initialYaw = name === 'pink' ? -1.03 : 0;
@@ -234,7 +243,7 @@ function loadScene(host) {
   }
   function draw(now) {
     frame = 0;
-    if (!visible || document.hidden || host.hidden || !ready) return;
+    if (!visible || document.hidden || host.hidden || !ready || scrolling()) return;
     const moving =
       engaged ||
       Math.abs(yaw - aimYaw) > 0.002 ||
@@ -263,7 +272,9 @@ function loadScene(host) {
         Math.min(1, (innerHeight - box.top * 2 - box.height) / (2 * innerHeight)),
       );
     }
-    const t = reduced.matches ? 0 : now * 0.001;
+    // A suspended flower should resume at the pose the visitor last saw.
+    if (!reduced.matches) motionTime += dt;
+    const t = reduced.matches ? 0 : motionTime;
     garden.rotation.y = yaw + (reduced.matches ? 0 : Math.sin(t * 0.43) * 0.13 + phase * 0.63);
     garden.rotation.x = tilt + Math.sin(t * 0.54) * 0.035;
     garden.position.y = Math.sin(t * 0.78) * 0.035;
@@ -274,7 +285,7 @@ function loadScene(host) {
       lastScroll = scrollY;
     } else uniforms.passing.value += (-3 - uniforms.passing.value) * k * 0.23;
     renderer.render(scene, camera);
-    host.classList.add('ready');
+    if (!host.classList.contains('ready')) host.classList.add('ready');
     if (!reduced.matches || moving || Math.abs(uniforms.energy.value - Number(engaged)) > 0.01)
       refresh();
   }
@@ -365,6 +376,7 @@ function loadScene(host) {
   async function start() {
     try {
       garden.add(await buildModel(name, uniforms));
+      if (scrolling()) await afterPan();
       renderer = new WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'low-power' });
       renderer.setClearColor(0, 0);
       scene.add(new HemisphereLight(0xfff6ef, 0xb8bded, 1.76));
@@ -409,5 +421,6 @@ function loadScene(host) {
     refresh();
   }).observe(host);
   document.addEventListener('visibilitychange', refresh);
+  document.addEventListener('charos:idle', refresh);
 }
 document.querySelectorAll('.view').forEach(loadScene);

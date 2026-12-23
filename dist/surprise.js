@@ -4,6 +4,22 @@
   const language = $('#language');
   let english = false;
   const t = (uz, en) => (english ? en : uz);
+  const root = document.documentElement;
+  const mobile = matchMedia('(any-pointer: coarse), (max-width: 800px)');
+  let scrolling = false,
+    settleTimer;
+
+  // Leave the last painted frames in place while the browser handles a pan or inertia.
+  function settle() {
+    scrolling = false;
+    root.classList.remove('scrolling');
+    document.dispatchEvent(new Event('charos:idle'));
+    request();
+  }
+  function whenIdle(task) {
+    if (scrolling) document.addEventListener('charos:idle', task, { once: true });
+    else task();
+  }
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const clamp = (x) => Math.min(1, Math.max(0, x));
   const mix = (a, b, p) => a + (b - a) * p;
@@ -161,6 +177,10 @@
     function draw(now) {
       brush.clearRect(0, 0, w, h);
       const elapsed = (now - start) * 0.001;
+      if (scrolling) {
+        partyCanvas.classList.remove('active');
+        return;
+      }
       for (const p of trail) {
         const t = elapsed - p.delay;
         if (t < 0 || t > (fireworks ? 1.4 : 3.2)) continue;
@@ -249,7 +269,7 @@
       gardenLoader.disconnect();
       const script = document.createElement('script');
       script.src = 'three/garden.js';
-      document.head.append(script);
+      whenIdle(() => document.head.append(script));
     },
     { rootMargin: '50% 0px' },
   );
@@ -739,18 +759,26 @@
     if (tap && Math.hypot(e.clientX - tap.x, e.clientY - tap.y) > 9) tap = null;
     if (e.pointerType === 'mouse') pointerAt(e);
   });
+  function openOnTap() {
+    if (!scrolling && !auto) begin();
+  }
   canvas.addEventListener('pointerdown', (e) => {
-    tap = e.isPrimary && !auto ? { x: e.clientX, y: e.clientY, id: e.pointerId } : null;
+    canvas.removeEventListener('click', openOnTap);
+    tap =
+      e.isPrimary && !auto && !scrolling ? { x: e.clientX, y: e.clientY, id: e.pointerId } : null;
   });
   canvas.addEventListener('pointerup', (e) => {
     if (tap?.id !== e.pointerId) return;
     const distance = Math.hypot(e.clientX - tap.x, e.clientY - tap.y);
     tap = null;
-    if (distance > 9) return;
+    if (distance > 9 || scrolling) return;
     pointerAt(e);
     pointer.active = false;
     if (!reduce.matches) wave = { x: pointer.x, y: pointer.y, time: performance.now() };
-    if (canvas.style.cursor === 'pointer' && !auto) begin();
+    // The browser suppresses a click when this was the start of a native pan.
+    if (canvas.style.cursor === 'pointer' && !auto) {
+      canvas.addEventListener('click', openOnTap, { once: true });
+    }
   });
   for (const event of ['pointercancel', 'pointerleave']) {
     canvas.addEventListener(event, () => {
@@ -805,7 +833,7 @@
       cancel();
   });
   function request() {
-    if (!frame && !document.hidden && visible) frame = requestAnimationFrame(render);
+    if (!frame && !document.hidden && visible && !scrolling) frame = requestAnimationFrame(render);
   }
   function showPhase(p) {
     const nextPhase = auto ? 2 : p > 0.01 ? 1 : 0;
@@ -832,7 +860,7 @@
   }
   function render(now) {
     frame = 0;
-    if (!visible || document.hidden) return;
+    if (!visible || document.hidden || scrolling) return;
     if (auto) {
       const elapsed = clamp((now - auto.start) / auto.duration);
       played = mix(auto.from, 1, elapsed);
@@ -881,6 +909,13 @@
     'scroll',
     () => {
       if (auto && Math.abs(scrollY - auto.scroll) > 2) cancel();
+      if (!mobile.matches && !scrolling) return;
+      if (!scrolling) {
+        scrolling = true;
+        root.classList.add('scrolling');
+      }
+      clearTimeout(settleTimer);
+      settleTimer = setTimeout(settle, 140);
     },
     { passive: true },
   );
@@ -966,7 +1001,7 @@
       document.fonts
         .load('300px Vibes', 'Charos')
         .catch(() => {})
-        .then(prepare);
+        .then(() => whenIdle(prepare));
     },
     { rootMargin: '85% 0px' },
   );
