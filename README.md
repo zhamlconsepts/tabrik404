@@ -2,4 +2,4 @@
 
 Charos uchun interaktiv tug‘ilgan kun tabrigi.
 
-`dist/index.html` faylini oching. Musiqa sahifa bilan o‘zaro aloqадан keyin boshlanadi.
+`dist/index.html` faylini oching. Musiqa sahifa bilan o‘zaro aloqadan keyin boshlanadi.
