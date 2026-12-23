@@ -90,14 +90,237 @@
     { passive: true },
   );
 
+  const colors = ['#eab14f', '#6c96eb', '#f681a7', '#a683db', '#f7c966', '#EC679A'];
+  const decor = $('#foil');
+  // Leave open space over the type and the candle flames.
+  for (let i = 0; i < 70; i++) {
+    const x = (i * 61.80339 + 8.7) % 100,
+      y = (i * 41.42135 + 14.5) % 100;
+    if (y < 10 && (x < 32 || x > 52)) continue;
+    if (y > 76 && x > 22 && x < 78) continue;
+    const piece = document.createElement('i');
+    const isStar = i % 5 === 0;
+    piece.className = isStar ? 'star' : '';
+    const inside = x > 15 && x < 84 && y > 10 && y < 85;
+    const s = inside ? 3 + (i % 4) : isStar ? 13 + (i % 8) : 5 + (i % 5);
+    Object.assign(piece.style, {
+      left: x + '%',
+      top: y + '%',
+      width: s + 'px',
+      height: s * (isStar ? 1.22 : 1.64) + 'px',
+      transform: 'rotate(' + (isStar ? 7 : i * 53) + 'deg)',
+      animationDelay: -i * 0.35 + 's',
+      opacity: inside ? 0.35 : 0.88,
+    });
+    piece.style.setProperty('--a', colors[i % colors.length]);
+    decor.append(piece);
+  }
+  const partyCanvas = $('#confetti'),
+    brush = partyCanvas.getContext('2d');
+  let partyFrame;
+  function celebrate(fireworks = false) {
+    if (reduce.matches) return;
+    cancelAnimationFrame(partyFrame);
+    const w = innerWidth,
+      h = innerHeight,
+      ratio = Math.min(1.45, devicePixelRatio || 1);
+    partyCanvas.width = Math.round(w * ratio);
+    partyCanvas.height = Math.round(h * ratio);
+    partyCanvas.classList.add('active');
+    brush.setTransform(ratio, 0, 0, ratio, 0, 0);
+    const start = performance.now(),
+      trail = [];
+    const rnd = Math.random;
+    const count = fireworks ? 8 : 2;
+    for (let i = 0; i < count; i++) {
+      const sx = fireworks ? w * (i % 2 ? 0.65 + rnd() * 0.31 : 0.04 + rnd() * 0.31) : w * (i % 2),
+        sy = fireworks ? h * (0.06 + rnd() * 0.63) : 0.68 * h;
+      const n = fireworks ? 54 : w < 550 ? 64 : 115;
+      for (let j = 0; j < n; j++) {
+        const phi = (2 * Math.PI * j) / n,
+          speed = (0.47 + rnd() * 0.53) * Math.min(w * 0.38, 330);
+        trail.push({
+          x: sx,
+          y: sy,
+          delay: fireworks ? i * 0.4 : rnd() * 0.29,
+          vx: fireworks ? Math.cos(phi) * speed : (i ? -1 : 1) * (0.07 + rnd() * 0.58) * w,
+          vy: fireworks ? Math.sin(phi) * speed : -(0.75 + rnd() * 0.9) * h,
+          tint: fireworks
+            ? ['#ffe3a3', '#fff6da', '#ffaac4', '#96c7ff'][(i + (j % 2)) % 4]
+            : colors[j % colors.length],
+          rotation: phi,
+          turn: 3 + rnd() * 7,
+          size: 3 + rnd() * 5,
+        });
+      }
+    }
+    function draw(now) {
+      brush.clearRect(0, 0, w, h);
+      const elapsed = (now - start) * 0.001;
+      for (const p of trail) {
+        const t = elapsed - p.delay;
+        if (t < 0 || t > (fireworks ? 1.4 : 3.2)) continue;
+        const u = 1 - Math.exp(-1.9 * t);
+        const x =
+          p.x +
+          p.vx * (fireworks ? u : t / (1 + 0.32 * t)) +
+          Math.sin(t * p.turn) * (fireworks ? 1 : 15);
+        const y =
+          p.y +
+          (fireworks ? p.vy * u + 78 * t * t : (p.vy * t) / (1 + 0.75 * t) + 0.39 * h * t * t);
+        brush.fillStyle = p.tint;
+        if (fireworks) {
+          brush.globalAlpha = clamp(1 - t / 1.34) * (0.8 + 0.2 * Math.sin(p.turn * t * 6));
+          brush.beginPath();
+          brush.arc(x, y, p.size * 0.32, 0, Math.PI * 2);
+          brush.fill();
+          brush.globalAlpha *= 0.15;
+          brush.beginPath();
+          brush.arc(x, y, p.size * 0.87, 0, Math.PI * 2);
+          brush.fill();
+        } else {
+          brush.save();
+          brush.globalAlpha = clamp((3.2 - t) * 2);
+          brush.translate(x, y);
+          brush.rotate(t * p.turn + p.rotation);
+          brush.fillRect(-p.size / 2, -p.size, p.size * Math.cos(t * p.turn), p.size * 1.7);
+          brush.restore();
+        }
+      }
+      if (elapsed < (fireworks ? 4.5 : 3.6)) partyFrame = requestAnimationFrame(draw);
+      else {
+        partyCanvas.classList.remove('active');
+        partyCanvas.width = 1;
+        partyCanvas.height = 1;
+      }
+    }
+    partyFrame = requestAnimationFrame(draw);
+  }
+  const candles = [...document.querySelectorAll('.candle')];
+  const blow = $('#blow'),
+    gift = $('#gift'),
+    relight = $('#relight'),
+    prompt = $('#prompt');
+  function light(index, lit) {
+    const candle = candles[index];
+    candle.classList.toggle('out', !lit);
+    candle.setAttribute('aria-label', index + 1 + (lit ? '‑shamni o‘chirish' : '‑shamni yoqish'));
+  }
+  function showCakeState() {
+    const done = candles.every((candle) => candle.classList.contains('out'));
+    if (done && !blow.hidden) celebrate();
+    const focus = blow === document.activeElement || relight === document.activeElement;
+    prompt.textContent = done ? 'Tilaging amalga oshsin!' : 'Avval bir tilak tila!';
+    relight.hidden = gift.hidden = !done;
+    blow.hidden = done;
+    if (focus) (done ? gift : blow).focus({ preventScroll: true });
+  }
+  function setAll(lit) {
+    candles.forEach((el, i) => light(i, lit));
+    showCakeState();
+  }
+  candles.forEach(
+    (el, i) =>
+      (el.onclick = () => {
+        light(i, el.classList.contains('out'));
+        showCakeState();
+      }),
+  );
+  blow.onclick = () => setAll(false);
+  relight.onclick = () => setAll(true);
+  $('#celebrate').onclick = () => celebrate(true);
+  // Keep Three.js and the models out of the initial cake download.
+  const garden = $('#tilaklar');
+  const gardenLoader = new IntersectionObserver(
+    (entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      gardenLoader.disconnect();
+      const script = document.createElement('script');
+      script.src = 'three/garden.js';
+      document.head.append(script);
+    },
+    { rootMargin: '50% 0px' },
+  );
+  gardenLoader.observe(garden);
+  const wish = $('#wish-message'),
+    views = [...document.querySelectorAll('.view')];
+  const wishes = [
+    wish.textContent.trim().replace(/\s+/g, ' '),
+    'Bugun shunaqangi ko‘p kulginki, kechga borib yonoqlaring og‘rib qolsin!',
+    'Yoningda hazilingni yarim gapdan tushunadigan do‘stlaring doim bo‘lsin.',
+    'Sog‘liging mustahkam, ko‘ngling xotirjam, uyqung esa rosa shirin bo‘lsin.',
+    'Hali bormagan shaharlaringda eslab yursang kulging keladigan sarguzashtlar kutib tursin.',
+    'Bir kuni sevimli qo‘shig‘ingni konsertda minglab odam bilan birga kuylashing nasib qilsin.',
+    'Qilgan mehnatingning natijasini ko‘rib, «Arzidi!» deydigan kunlaring ko‘p bo‘lsin.',
+    'Eng band haftangda ham o‘zing yaxshi ko‘rgan mashg‘ulotga vaqt topilsin.',
+    'Har gal suratga tushganingda birinchi kadrning o‘zi yoqsin!',
+    'Katta qarorlar oldida o‘zingga ishongin. Tanlagan yo‘ling yaxshilikka olib borsin.',
+    'Oddiy seshanba kuni ham kutilmaganda ajoyib bir xabar olgin.',
+    'Qadrdonlaring bilan vaqt qanday o‘tganini sezmay qoladigan suhbatlaring ko‘p bo‘lsin.',
+    'Ko‘k atirguldek noyob imkoniyat uchrasa, uni sinab ko‘rishga jur’ating yetsin.',
+    'Har bahor o‘zing yaxshi ko‘rgan pushti gullardan bir quchoq sovg‘a olgin.',
+    'Qaysi ishga qo‘l ursang, senga ishonadigan va dalda beradigan insonlar yoningda bo‘lsin.',
+    'Tonglaring yaxshi kayfiyat va shoshilmay ichilgan bir piyola choy bilan boshlansin.',
+    'Yangi narsalarni o‘rganib, o‘zingda hali bilmagan iste’dodlaringni kashf etgin.',
+    'Bir kun orzularing ro‘yxatiga qarab, qancha bandiga belgi qo‘yganingdan hayron qolgin.',
+    'Yo‘lda qolib ketganingda taksi tez topilsin, quloqchining quvvati esa doim yetsin!',
+    'Oilangda mehr, dasturxoningda baraka, atrofingda samimiy insonlar ko‘p bo‘lsin.',
+    'Rejalar o‘zgarib ketgan paytlarda ham kutilganidan yaxshiroq yo‘l topilsin.',
+    'Ta’tiling eng chiroyli manzillarda, eng quvnoq davrada o‘tsin.',
+    'Kelasi dekabrgacha telefoning yaxshi kunlarning suratlariga to‘lib ketsin.',
+    'Va eng asosiysi, bugun shamlarni o‘chirishdan oldin ichingda tilagan o‘sha tilaging amalga oshsin!',
+  ];
+  let index = 0;
+  function turn(step) {
+    index = (index + step + wishes.length) % wishes.length;
+    wish.textContent = wishes[index];
+    if (!reduce.matches)
+      wish.animate?.(
+        [
+          { opacity: 0.12, transform: 'translateX(' + step * 19 + 'px)' },
+          { opacity: 1, transform: 'translateX(0)' },
+        ],
+        { duration: 320, easing: 'ease-out' },
+      );
+    $('#counter').firstChild.data = String(index + 1).padStart(2, '0') + ' ';
+    const current = index % views.length;
+    views.forEach((el, i) => (el.hidden = i !== current));
+    garden.dataset.flower = views[current].dataset.model;
+  }
+  $('#prev-wish').onclick = () => turn(-1);
+  $('#next-wish').onclick = () => turn(1);
+  const slider = $('.slider');
+  let swipe = null;
+  slider.addEventListener('pointerdown', (e) => {
+    if (e.target.closest('button')) return;
+    swipe = { x: e.clientX, y: e.clientY };
+    slider.setPointerCapture(e.pointerId);
+  });
+  slider.addEventListener('pointercancel', () => (swipe = null));
+  slider.addEventListener('pointerup', (e) => {
+    if (!swipe) return;
+    const dx = e.clientX - swipe.x,
+      dy = e.clientY - swipe.y;
+    if (Math.abs(dx) > Math.max(35, Math.abs(dy) * 1.3)) turn(dx < 0 ? 1 : -1);
+    swipe = null;
+  });
+  slider.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+      e.preventDefault();
+      turn(e.key === 'ArrowRight' ? 1 : -1);
+    }
+  });
+  $('.again').addEventListener('click', () => {
+    setAll(true);
+    turn(-index);
+  });
   const intro = $('.overture'),
     stage = $('.stage'),
     heading = $('.heading');
   const caption = $('.name-caption'),
     signature = $('.rose-caption'),
     open = $('#unseal');
-  const nav = [...document.querySelectorAll('.steps a')];
-  const slides = nav.map((link) => $(link.hash));
+  const letter = $('#maktub');
   const canvas = $('#dust'),
     ctx = canvas.getContext('2d', { alpha: true });
   const tau = Math.PI * 2;
@@ -112,9 +335,10 @@
     previous = 0;
   let auto = null,
     ready = false,
-    visible = true,
+    visible = false,
     phase = -1;
-  const birth = performance.now();
+  let birth = 0,
+    previousP = -1;
   const pointer = { x: 0, y: 0, active: false };
   let wave = null;
   function resize() {
@@ -128,6 +352,7 @@
     cy = height * (width / height < 0.8 ? 0.513 : 0.534);
     unit = Math.min(height * 0.00144, width * 0.00186, 1.52);
     range = Math.max(1, intro.offsetHeight - height);
+    updateSlides();
     request();
   }
   // Lay out a connected script in an offscreen mask, including its long swashes.
@@ -222,9 +447,9 @@
         by = (bloom.charCodeAt(j + 1) - 53) * 1.89;
       const color =
         'rgb(' +
-        Math.min(255, (red * 1.18) | 0) +
+        Math.min(255, (red * 1.32) | 0) +
         ',' +
-        Math.min(255, (green * 1.09) | 0) +
+        Math.min(255, (green * 1.2) | 0) +
         ',' +
         blue +
         ')';
@@ -293,39 +518,30 @@
     ctx.fill();
     ctx.restore();
   }
-  function heart(flap, t, opacity) {
+  function seal(flap, t, opacity) {
     ctx.save();
     ctx.translate(0, 14 - flap * 238);
     ctx.globalAlpha = opacity;
-    const size = 1 + 0.034 * Math.sin(t * 2.25);
+    const size = 1 + 0.033 * Math.sin(t * 2.25);
     ctx.scale(size, size);
-    glow(0, 0, 56, '#ff285eac');
+    glow(0, 0, 53, '#ffc97688');
+    const gradient = ctx.createRadialGradient(-8, -10, 1, 0, 0, 26);
+    gradient.addColorStop(0, '#fffbe9');
+    gradient.addColorStop(0.36, '#f5ce75');
+    gradient.addColorStop(0.8, '#ab5b2c');
+    gradient.addColorStop(1, '#ffd998');
     ctx.beginPath();
-    ctx.moveTo(0, 23);
-    ctx.bezierCurveTo(-5, 18, -30, 4, -23, -12);
-    ctx.bezierCurveTo(-18, -22, -7, -22, 0, -12);
-    ctx.bezierCurveTo(8, -22, 20, -22, 24, -11);
-    ctx.bezierCurveTo(30, 4, 5, 19, 0, 23);
-    const gradient = ctx.createRadialGradient(-10, -10, 1, 0, 0, 25);
-    gradient.addColorStop(0, '#fff2e0');
-    gradient.addColorStop(0.22, '#ffa8ab');
-    gradient.addColorStop(0.55, '#fc426c');
-    gradient.addColorStop(0.87, '#b80c44');
-    gradient.addColorStop(1, '#ff9294');
-    ctx.fillStyle = gradient;
-    ctx.shadowColor = '#ff597b';
-    ctx.shadowBlur = 15;
-    ctx.fill();
-    ctx.clip();
-    ctx.shadowBlur = 0;
-    for (let i = 0; i < 235; i++) {
-      ctx.globalAlpha = opacity * (0.35 + 0.32 * Math.sin(i * 1.4 + t * 1.8));
-      ctx.fillStyle = '#fff8ed';
-      ctx.fillRect(Math.sin(i * 26) * 23, Math.cos(i * 31.6) * 21, 1.4, 1.4);
+    for (let i = 0; i < 10; i++) {
+      const angle = (i * tau) / 10 - Math.PI / 2,
+        r = i % 2 ? 13 : 27;
+      ctx.lineTo(Math.cos(angle) * r, Math.sin(angle) * r);
     }
+    ctx.closePath();
+    ctx.fillStyle = gradient;
+    ctx.fill();
+    sparkle(-8, -9, 7, '#fff5d7');
     ctx.restore();
   }
-
   function drawParticles(now, p, elapsed) {
     const t = reduce.matches ? 0 : now * 0.001;
     const collect = reduce.matches || p > 0.01 ? 1 : smooth(0, 1.28, (now - birth) * 0.001);
@@ -355,6 +571,7 @@
       ctx.globalAlpha = spin;
       glow(0, -10, 175, '#ff29652b');
     }
+    const spread = 1 + Math.min(0.31, Math.max(0, height / width - 1) * 0.3);
     const dt = Math.min(1.8, elapsed / 16.67);
     const waveRadius = wave ? (now - wave.time) * 0.44 : 0;
     if (waveRadius > 410) wave = null;
@@ -381,10 +598,10 @@
           opacity += paint * 0.3;
         }
         if (bloom > 0) {
-          x = mix(x, g.bx, bloom) + burst * (65 + g.seed * 60) * Math.cos(g.a);
-          y = mix(y, g.by, bloom) + burst * (35 + g.seed * 65) * Math.sin(g.a);
+          x = mix(x, g.bx * spread, bloom) + burst * (65 + g.seed * 60) * Math.cos(g.a);
+          y = mix(y, g.by * spread, bloom) + burst * (35 + g.seed * 65) * Math.sin(g.a);
           if (bloom > g.seed) color = g.color;
-          size = mix(size, 1.1 + g.light * 0.92, bloom);
+          size = mix(size, (1.25 + g.light * 1.06) * spread, bloom);
         }
       }
       if (collect < 1) {
@@ -436,13 +653,13 @@
         if (g.seed > 0.996) sparkle(x, y, 6, '#fff5dd');
       }
     }
-    if (introOpacity > 0.01) heart(flap, t, introOpacity);
+    if (introOpacity > 0.01) seal(flap, t, introOpacity);
     ctx.restore();
     ctx.globalAlpha = 1;
   }
   function pointerAt(e) {
     const rect = canvas.getBoundingClientRect();
-    const p = clamp(scrollY / range);
+    const p = clamp((scrollY - intro.offsetTop) / range);
     pointer.x = (e.clientX - rect.left - cx) / unit;
     pointer.y = (e.clientY - rect.top - cy + smooth(0.01, 0.39, p) * 0.038 * height) / unit;
     pointer.active = !reduce.matches;
@@ -467,22 +684,21 @@
   function begin() {
     startMusic();
     if (auto) {
-      auto = null;
-      phase = -1;
-      request();
+      cancel();
       return;
     }
     if (reduce.matches) {
-      $('#bosh').scrollIntoView();
+      letter.scrollIntoView();
       return;
     }
     const from = scrollY;
-    const to = $('#bosh').offsetTop;
+    const to = letter.offsetTop;
+    document.documentElement.classList.add('opening');
     auto = {
       start: performance.now(),
       from,
       to,
-      duration: Math.max(650, (8800 * (to - from)) / to),
+      duration: Math.max(650, (5550 * (to - from)) / (to - intro.offsetTop)),
     };
     pointer.active = false;
     request();
@@ -491,6 +707,7 @@
   function cancel() {
     if (auto) {
       auto = null;
+      document.documentElement.classList.remove('opening');
       phase = -1;
       request();
     }
@@ -516,15 +733,30 @@
       const progress = clamp((now - auto.start) / auto.duration);
       const value = progress * 0.77 + smooth(0, 1, progress) * 0.23;
       window.scrollTo(0, mix(auto.from, auto.to, value));
-      if (progress >= 1) auto = null;
+      if (progress >= 1) {
+        cancel();
+        letter.scrollIntoView({ behavior: 'instant' });
+      }
     }
-    const p = reduce.matches ? 0 : clamp(scrollY / range);
+    const p = reduce.matches ? 0 : clamp((scrollY - intro.offsetTop) / range);
     if (visible) {
+      if (
+        !auto &&
+        !pointer.active &&
+        !wave &&
+        previousP === p &&
+        !reduce.matches &&
+        now - previous < 31 &&
+        now - birth > 1400
+      ) {
+        request();
+        return;
+      }
+      previousP = p;
       const nextPhase = auto ? 2 : p > 0.01 ? 1 : 0;
       if (nextPhase !== phase) {
         phase = nextPhase;
         open.textContent = ['Maktubni ochish', 'Davom etish', 'To‘xtatib turish'][phase];
-        $('.hint').style.opacity = phase === 2 ? '0' : '1';
       }
       const fade = smooth(0, 0.13, p);
       heading.style.opacity = 1 - fade;
@@ -532,46 +764,48 @@
       caption.style.opacity = smooth(0.54, 0.61, p) * (1 - smooth(0.69, 0.75, p));
       signature.style.opacity = smooth(0.82, 0.91, p);
       $('.invitation').style.opacity = 1 - smooth(0.68, 0.84, p);
-      open.disabled = p > 0.81;
+      if (open.disabled !== p > 0.81) {
+        open.disabled = p > 0.81;
+        $('.hint').hidden = open.disabled;
+        signature.tabIndex = open.disabled ? 0 : -1;
+      }
       if (ready) drawParticles(now, p, previous ? now - previous : 16);
       previous = now;
     }
     if (auto || (visible && !reduce.matches)) request();
   }
   function updateSlides() {
-    visible = scrollY < intro.offsetHeight;
-    const middle = innerHeight * 0.5;
-    let index = 0;
-    slides.forEach((s, i) => {
-      const rect = s.getBoundingClientRect();
-      if (rect.top <= middle) index = i;
-      if (i > 0) s.classList.toggle('seen', rect.top < innerHeight * 0.91 && rect.bottom > 0);
-    });
-    nav.forEach((link, i) => {
-      if (link.getAttribute('aria-current') !== String(index === i))
-        link.setAttribute('aria-current', String(index === i));
-    });
-    request();
-  }
-  function goTo(target) {
-    cancel();
-    target.scrollIntoView({ behavior: reduce.matches ? 'instant' : 'smooth' });
+    const rect = intro.getBoundingClientRect();
+    const inView = rect.top < innerHeight && rect.bottom > 0;
+    if (!visible && inView) birth = performance.now();
+    visible = inView;
+    if (visible || auto) request();
   }
   document.querySelectorAll('a[href^="#"]').forEach((a) =>
-    a.addEventListener('click', (event) => {
-      event.preventDefault();
-      goTo($(a.hash));
+    a.addEventListener('click', (e) => {
+      e.preventDefault();
+      cancel();
+      const target = $(a.hash);
+      target.scrollIntoView({ behavior: reduce.matches ? 'instant' : 'smooth' });
+      target.setAttribute('tabindex', '-1');
+      target.focus({ preventScroll: true });
     }),
   );
-  $('#wish').addEventListener('click', () => goTo($('#maktub')));
   addEventListener('scroll', updateSlides, { passive: true });
   addEventListener('resize', resize);
   document.addEventListener('visibilitychange', request);
   reduce.addEventListener('change', resize);
   resize();
-  updateSlides();
-  document.fonts
-    .load('300px Vibes', 'Charos')
-    .catch(() => {})
-    .then(prepare);
+  const loader = new IntersectionObserver(
+    (entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      loader.disconnect();
+      document.fonts
+        .load('300px Vibes', 'Charos')
+        .catch(() => {})
+        .then(prepare);
+    },
+    { rootMargin: '85% 0px' },
+  );
+  loader.observe(intro);
 })();

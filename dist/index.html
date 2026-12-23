@@ -2,18 +2,28 @@
 <html lang="uz">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#100912" />
-    <title>Charos uchun · Tug‘ilgan kuning muborak</title>
-    <meta name="description" content="Ikki atirgul, uchta qo‘shiq va senga yozilgan bir maktub." />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#e2efff" />
+    <title>Charos, tug‘ilgan kuning muborak! · 24-dekabr</title>
+    <meta
+      name="description"
+      content="24-dekabr uchun bayram torti, 24 ta tilak va do‘stona tabrik."
+    />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta property="og:title" content="Charos, tug‘ilgan kuning muborak!" />
+    <meta
+      property="og:description"
+      content="24-dekabr · Bir tilak tila, shamlarni o‘chir va syurprizni och."
+    />
+    <link rel="icon" href="media/cake.webp" type="image/webp" />
     <link rel="preload" href="fonts/great-vibes.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/cormorant-bold.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="media/cake.webp" as="image" />
     <link rel="stylesheet" href="night.css" />
     <script defer src="bloom.js"></script>
     <script defer src="surprise.js"></script>
-    <script defer src="three/garden.js"></script>
   </head>
   <body>
-    <div class="night" aria-hidden="true"></div>
     <div class="music">
       <audio id="player" preload="none" src="media/song-1.m4a"></audio>
       <button id="play" type="button" aria-label="Musiqani yoqish" aria-pressed="false">
@@ -25,117 +35,258 @@
       </button>
       <span class="status" role="status"></span>
     </div>
+
+    <canvas id="confetti" aria-hidden="true"></canvas>
     <main>
-      <section class="overture" id="top" aria-label="Charosga syurpriz">
-        <div class="stage">
-          <div class="heading">
-            <p class="eyebrow">Tug‘ilgan kuning muborak</p>
-            <h1>Charos</h1>
+      <section id="top" class="party" aria-label="24-dekabr">
+        <div class="date">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M2 21h20M4 21v-8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8M4 15q2 3 4 0 2 3 4 0 2 3 4 0 2 3 4 0M7 11V8m5 3V7m5 4V8"
+            />
+            <path d="m7 5 .4-1.1M12 4l.4-1.2M17 5l.4-1.1" stroke="#ce7740" stroke-width="2" /></svg
+          ><time datetime="12-24">24-dekabr</time>
+        </div>
+        <div class="decor" aria-hidden="true">
+          <img src="media/pink-balloon.webp" class="prop p0" alt="" draggable="false" />
+          <img src="media/blue-balloon.webp" class="prop p1" alt="" draggable="false" />
+          <img src="media/star-balloon.webp" class="prop p2" alt="" draggable="false" />
+          <img src="media/blue-balloon.webp" class="prop p3" alt="" draggable="false" />
+          <img src="media/pink-balloon.webp" class="prop p4" alt="" draggable="false" />
+          <img src="media/ribbon.webp" class="prop p5" alt="" draggable="false" />
+          <img src="media/ribbon.webp" class="prop p6" alt="" draggable="false" />
+          <img src="media/ribbon.webp" class="prop p7" alt="" draggable="false" />
+          <div id="foil"></div>
+        </div>
+        <div class="headliner">
+          <h1>Tug‘ilgan kuning<br />muborak,<span>Charos!</span></h1>
+          <div class="cake-stage">
+            <div class="plate-shadow"></div>
+            <div
+              class="dessert"
+              role="img"
+              aria-label="Ko‘k va pushti atirgullar bilan bezatilgan ikki qavatli tort"
+            >
+              <img
+                class="stand"
+                src="media/cake.webp"
+                alt=""
+                width="1254"
+                height="1254"
+                draggable="false"
+                fetchpriority="high"
+              />
+              <img
+                class="lower"
+                src="media/cake.webp"
+                alt=""
+                width="1254"
+                height="1254"
+                draggable="false"
+                fetchpriority="high"
+              />
+              <img
+                class="upper"
+                src="media/cake.webp"
+                alt=""
+                width="1254"
+                height="1254"
+                draggable="false"
+                fetchpriority="high"
+              />
+            </div>
+            <div class="candles" role="group" aria-label="Tortdagi shamlar">
+              <button class="candle" type="button" aria-label="1-shamni o‘chirish">
+                <i class="wax"><i class="flame"></i></i>
+              </button>
+              <button class="candle" type="button" aria-label="2-shamni o‘chirish">
+                <i class="wax"><i class="flame"></i></i>
+              </button>
+              <button class="candle" type="button" aria-label="3-shamni o‘chirish">
+                <i class="wax"><i class="flame"></i></i>
+              </button>
+              <button class="candle" type="button" aria-label="4-shamni o‘chirish">
+                <i class="wax"><i class="flame"></i></i>
+              </button>
+              <button class="candle" type="button" aria-label="5-shamni o‘chirish">
+                <i class="wax"><i class="flame"></i></i>
+              </button>
+            </div>
           </div>
+          <div class="actions">
+            <p id="prompt" aria-live="polite">Avval bir tilak tila!</p>
+            <div class="row">
+              <button id="blow" class="pill">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M3 8h9a3 3 0 1 0-3-3M2 12h17a3 3 0 1 0-3-3M4 16h10a3 3 0 1 1-3 3" />
+                </svg>
+                Shamlarni o‘chirish
+              </button>
+              <button id="relight" aria-label="Shamlarni qayta yoqish" hidden>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M3 11a9 9 0 1 1 2 7M3 4v7h7" />
+                </svg>
+              </button>
+              <a href="#tilaklar" class="pill" hidden id="gift"
+                ><svg viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="3" y="8" width="18" height="4" rx="1.2" />
+                  <path
+                    d="M5 12v9h14v-9m-7-4v13m0-13c-1-7-7-7-7-3 0 3 3 3 7 3 4 0 7 0 7-3 0-4-6-4-7 3Z"
+                  />
+                </svg>
+                Sovg‘ani ochish</a
+              >
+            </div>
+          </div>
+        </div>
+        <a class="down" href="#tilaklar" aria-label="Tilaklarga o‘tish"
+          ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8.5 12 15.5 19 8.5" /></svg
+        ></a>
+      </section>
+      <section id="tilaklar" class="garden" aria-label="24 ta tilak">
+        <div class="collection">
+          <div class="art">
+            <div
+              class="view"
+              data-model="blue"
+              tabindex="0"
+              role="group"
+              aria-label="Ko‘k atirgul. Aylantirish uchun yon tomonga suring yoki chap va o‘ng tugmalardan foydalaning."
+            >
+              <img loading="lazy" src="media/rose.webp" alt="Ko‘k atirgul" />
+            </div>
+            <div
+              class="view"
+              hidden
+              data-model="pink"
+              tabindex="0"
+              role="group"
+              aria-label="Pushti atirgul. Gulni aylantirish uchun yon tomonga suring."
+            >
+              <img loading="lazy" src="media/pink.webp" alt="Pushti atirgul" />
+            </div>
+            <div
+              class="view"
+              hidden
+              data-model="fairy"
+              tabindex="0"
+              role="group"
+              aria-label="Ko‘k atirgul va pari. Aylantirish uchun yon tomonga suring."
+            >
+              <img loading="lazy" src="media/fairy.webp" alt="Ko‘k atirgulga qo‘ngan pari" />
+            </div>
+            <p class="gesture">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 10c2-5 16-5 18 0 2 6-11 7-16 4m0 0 1 4m-1-4 4-1" />
+              </svg>
+              Gulni barmog‘ing bilan aylantir
+            </p>
+          </div>
+          <div class="wishes">
+            <h2>24 ta <em>tilak</em></h2>
+            <div
+              class="slider"
+              role="region"
+              aria-label="Tilaklarni varaqlash"
+              aria-roledescription="Karusel"
+            >
+              <div class="wish-text" aria-live="polite" aria-atomic="true">
+                <p id="wish-message">
+                  Ko‘pdan beri «bir kuni» deb yurgan rejalaring shu yil «uddaladim!» degan
+                  xushxabarga aylansin.
+                </p>
+              </div>
+              <div class="switch">
+                <button id="prev-wish" aria-label="Oldingi tilak">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 12h14m-6-6 6 6-6 6" />
+                  </svg>
+                </button>
+                <span id="counter">01 <small>/ 24</small></span>
+                <button id="next-wish" aria-label="Keyingi tilak">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 12h14m-6-6 6 6-6 6" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <div class="row wish-buttons">
+              <button class="save" id="postcard" aria-haspopup="dialog">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 3v12m-5-5 5 5 5-5m-14 6v3q0 2 2 2h14q2 0 2-2v-3" />
+                </svg>
+                Tilakni saqlash
+              </button>
+              <a href="#xat" class="pill"
+                ><svg viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="2" y="5" width="20" height="14" rx="3" />
+                  <path d="m3 7 9 6 9-6" />
+                </svg>
+                Tabrik xati</a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="overture" id="xat" aria-label="Nuqtalardan yozilgan maktub">
+        <div class="stage">
+          <h2 class="heading">Charosga maktub</h2>
           <canvas id="dust" aria-hidden="true"></canvas>
           <div class="name-caption">Tug‘ilgan kuning muborak!</div>
-          <a class="rose-caption" href="#bosh" tabindex="-1">Sen uchun</a>
+          <a class="rose-caption" href="#maktub" tabindex="-1"
+            >Xatni o‘qish
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg
+          ></a>
           <div class="invitation">
             <button id="unseal" class="pill" type="button">Maktubni ochish</button>
-            <p class="hint">yoki pastga sur</p>
+            <a class="hint" href="#maktub">Darhol o‘qish</a>
           </div>
-        </div>
-      </section>
-      <section class="scene blue" id="bosh">
-        <div class="art">
-          <div
-            class="view"
-            data-model="blue"
-            tabindex="0"
-            role="group"
-            aria-label="Ko‘k atirgul. Aylantirish uchun yon tomonga suring yoki chap va o‘ng tugmalardan foydalaning."
-          >
-            <img loading="lazy" src="media/rose.webp" alt="Ko‘k atirgul" />
-          </div>
-          <p class="gesture">Gulni aylantirish uchun yon tomonga sur</p>
-        </div>
-        <div class="copy">
-          <p class="eyebrow">Senga atab tanladim</p>
-          <h2>Ko‘k <em>atirgul</em></h2>
-          <p>
-            Ko‘k atirgulni yaxshi ko‘rishingni eslab qolgandim. Endi qayerda shunday gul ko‘rsam,
-            birinchi bo‘lib seni o‘ylayman.
-          </p>
-          <a href="#pushti" class="pill">Yana bir gul</a>
-        </div>
-      </section>
-      <section class="scene pink" id="pushti">
-        <div class="art">
-          <div
-            class="view"
-            data-model="pink"
-            tabindex="0"
-            role="group"
-            aria-label="Pushti atirgul. Gulni aylantirish uchun yon tomonga suring."
-          >
-            <img loading="lazy" src="media/pink.webp" alt="Pushti atirgul" />
-          </div>
-        </div>
-        <div class="copy">
-          <p class="eyebrow">Pushti atirgul</p>
-          <h2>Bu ham <em>senga</em></h2>
-          <p>
-            Shu gulni qo‘lingga tutqazganimda yuzingda paydo bo‘ladigan tabassumni tasavvur qildim.
-            Hozir ham shunday kulib turgan bo‘lsang, niyatimga yetdim.
-          </p>
-          <a href="#bog" class="pill">Tilak tilash</a>
-        </div>
-      </section>
-      <section class="scene fairy" id="bog">
-        <div class="art">
-          <div
-            class="view"
-            data-model="fairy"
-            tabindex="0"
-            role="group"
-            aria-label="Ko‘k atirgul va pari. Aylantirish uchun yon tomonga suring."
-          >
-            <img loading="lazy" src="media/fairy.webp" alt="Ko‘k atirgulga qo‘ngan pari" />
-          </div>
-        </div>
-        <div class="copy">
-          <p class="eyebrow">Bir lahza ko‘zlaringni yum</p>
-          <h2>Bir tilak <em>tila</em></h2>
-          <p>
-            O‘zing uchun eng ko‘p nimani istaysan? Shu tilagingni ichingda ayt. Bir kun u amalga
-            oshganda, bugungi oqshomni eslab qo‘y.
-          </p>
-          <button id="wish" class="pill" type="button">Tilak tiladim</button>
         </div>
       </section>
       <section class="letter" id="maktub">
         <article>
-          <p class="eyebrow">Taqvimda 24, xayolimda sen</p>
-          <h2>Aziz Charos,</h2>
+          <p class="stamp">✦ &nbsp; 24-dekabr &nbsp; ✦</p>
+          <h2>Salom, Charos!</h2>
           <p>
-            Bu ikki atirgulni ham, uchala qo‘shiqni ham seni o‘ylab tanladim. Bir kun shu kuylardan
-            birini tasodifan eshitib qolsang, bugungi tabassuming yodingga tushsin.
+            Dekabrning yaxshi bir tomoni bor. Hamma Yangi yilga tayyorlanayotgan paytda sening yana
+            bitta bayraming bor. Bugun tortning eng katta bo‘lagi seniki!
           </p>
           <p class="dedication">Tug‘ilgan kuning muborak, Babysita!</p>
           <p>
-            Senga avvalo sog‘lik va ko‘ngil xotirjamligini tilayman. Yoningda quvonchingni birinchi
-            bo‘lib aytging keladigan, sukutingni ham tushunadigan insonlar ko‘p bo‘lsin.
+            Senga mustahkam sog‘lik, ko‘ngil xotirjamligi va omad tilayman. Yoningda seni
+            tushunadigan, yutuqlaringdan o‘zingdek quvonadigan do‘stlaring ko‘p bo‘lsin.
           </p>
           <p>
-            Hali shunday oqshomlaring ko‘p bo‘lsinki, derazadan tashqariga qarab, «Men aynan shunday
-            hayotni orzu qilgandim», deb beixtiyor jilmayib qo‘y.
+            Kelasi 24-dekabrda bu yilni eslab, «Qancha zo‘r ishlar qilibman-a!» deb o‘zingdan
+            faxrlanib o‘tirishingni tilayman.
           </p>
-          <p class="signature">Borliging uchun rahmat.</p>
-          <a href="#top" class="again">Qayta ko‘rish</a>
+          <p class="closing">Bayraming zo‘r o‘tsin!</p>
+          <div class="row">
+            <button id="celebrate" class="pill">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="m4 12 2.1 5.9L12 20l-10 2Zm0 0c2-4 12 6 8 8M13 3q3 3-1 7m3 2 5-5m-2 8q3-1 4 2M6 3l1 2m13-3v2m2 6h-1"
+                />
+              </svg>
+              Bayram salyuti</button
+            ><a class="again" href="#top"
+              ><svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 11a9 9 0 1 1 2 7M3 4v7h7" />
+              </svg>
+              Qayta ko‘rish</a
+            >
+          </div>
         </article>
       </section>
     </main>
-    <nav class="steps" aria-label="Tabrik sahnalari">
-      <a href="#top" aria-label="Konvert" aria-current="true"></a>
-      <a href="#bosh" aria-label="Ko‘k atirgul"></a>
-      <a href="#pushti" aria-label="Pushti atirgul"></a>
-      <a href="#bog" aria-label="Tilak"></a>
-      <a href="#maktub" aria-label="Maktub"></a>
-    </nav>
+    <dialog id="keepsake" aria-label="Tilak yozilgan tabriknoma">
+      <img id="preview" alt="Charos uchun tabriknoma" />
+      <p id="card-status" role="status"></p>
+      <div class="row">
+        <button id="dismiss" class="save">Yopish</button>
+        <a class="pill" id="download" hidden download>Yuklab olish</a>
+      </div>
+    </dialog>
+    <script defer src="postcard.js"></script>
   </body>
 </html>

@@ -200,7 +200,6 @@ async function buildModel(name, uniforms) {
 
 function loadScene(host) {
   const name = host.dataset.model;
-  const section = host.closest('section');
   const scene = new Scene(),
     garden = new Group(),
     camera = new PerspectiveCamera(33, 1, 0.1, 100);
@@ -234,7 +233,7 @@ function loadScene(host) {
   }
   function draw(now) {
     frame = 0;
-    if (!visible || document.hidden || !ready) return;
+    if (!visible || document.hidden || host.hidden || !ready) return;
     const moving =
       engaged ||
       Math.abs(yaw - aimYaw) > 0.002 ||
@@ -266,6 +265,7 @@ function loadScene(host) {
       lastScroll = scrollY;
     } else uniforms.passing.value += (-3 - uniforms.passing.value) * k * 0.23;
     renderer.render(scene, camera);
+    host.classList.add('ready');
     if (!reduced.matches || moving || Math.abs(uniforms.energy.value - Number(engaged)) > 0.01)
       refresh();
   }
@@ -334,22 +334,21 @@ function loadScene(host) {
       resize();
       host.append(renderer.domElement);
       ready = true;
-      section.classList.add('live');
       new ResizeObserver(resize).observe(host);
       refresh();
       renderer.domElement.addEventListener('webglcontextlost', (e) => {
         e.preventDefault();
         ready = false;
-        section.classList.remove('live');
+        host.classList.remove('ready');
       });
       renderer.domElement.addEventListener('webglcontextrestored', () => {
         ready = true;
-        section.classList.add('live');
+        host.classList.add('ready');
         refresh();
       });
     } catch (err) {
       renderer?.dispose();
-      section.classList.remove('live');
+      host.classList.remove('ready');
       console.warn('Gul tasviri ko‘rsatilmoqda.', err);
     }
   }
@@ -364,7 +363,7 @@ function loadScene(host) {
   );
   loader.observe(host);
   new IntersectionObserver((entries) => {
-    visible = entries[0].isIntersecting;
+    visible = entries[entries.length - 1].isIntersecting;
     refresh();
   }).observe(host);
   document.addEventListener('visibilitychange', refresh);
