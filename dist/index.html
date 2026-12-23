@@ -1,30 +1,141 @@
 <!doctype html>
-<html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#efe6e9"><title>Charos uchun · Ikki gul va bir maktub</title>
-<style>
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:#453847;background:#f4eaf0;font:17px/1.6 "Segoe UI",sans-serif}button,a{font:inherit;color:inherit}button{border:0;cursor:pointer}a{text-decoration:none}button:focus-visible,a:focus-visible{outline:3px solid #7b4577;outline-offset:5px}.scene{position:relative;overflow:hidden;isolation:isolate;min-height:100svh}.hero{display:grid;align-items:center;background:radial-gradient(ellipse at 80% 20%,#f7dae5 0,transparent 49%),radial-gradient(ellipse at 73% 83%,#a7b5ca,transparent 54%),linear-gradient(109deg,#fbf6f1 9%,#f2e5e6 58%,#d5cbdc)}header{position:absolute;left:6vw;top:28px;font:italic 22px Georgia,serif;color:#685363}.music{position:fixed;z-index:5;right:5vw;top:20px;padding:10px 17px;border-radius:24px;background:#fff9f4ef;color:#50414e;box-shadow:0 4px 25px #54394a16;font-size:14px}.copy{position:relative;z-index:1;width:min(47%,690px);margin:85px 0 90px 8vw}.over{font:600 12px/1.5 "Segoe UI",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#795b73}.copy h1,.copy h2,.letter h2{font:normal clamp(52px,7vw,112px)/1 Georgia,"Times New Roman",serif;letter-spacing:-.065em;margin:20px 0}.copy h1 i{display:block;color:#946079}.copy p:not(.over){max-width:385px;font:20px/1.55 Georgia,serif}.pill{display:inline-block;padding:13px 25px;background:#674956;color:white;border-radius:30px;margin-top:14px;font-size:15px}.pill:hover{background:#513947}.bouquet{position:absolute;inset:6% -3% 0 43%;pointer-events:none}.flower{position:absolute;object-fit:contain;animation:sway 10s ease-in-out infinite alternate;transform-origin:50% 88%;filter:drop-shadow(4px 15px 14px #51384722)}.blue{width:57%;height:80%;left:4%;top:8%;rotate:-18deg}.pink{width:77%;height:83%;right:-1%;top:4%;rotate:12deg;animation-delay:-6s}.bouquet:before,.dream:before{content:"";position:absolute;width:50%;height:50%;top:19%;left:18%;border-radius:50%;background:#fff8f3;filter:blur(54px);opacity:.53}.dust{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden}.dust i{position:absolute;width:4px;height:4px;border-radius:50%;background:#fffcf1;box-shadow:0 0 8px #fff;animation:float 9s ease-in-out infinite alternate}.dream{display:grid;align-items:center;background:radial-gradient(ellipse at 30% 43%,#f7f0f6,transparent 52%),linear-gradient(145deg,#d9d3e1,#d2dfeb 55%,#f5ecef)}.dream:before{left:3%}.dream .copy{width:39%;margin-left:56%;}.dream .copy h2{font-size:clamp(45px,5.8vw,90px);color:#47546d}.fairy{width:54%;height:74%;top:12%;left:2%;animation-duration:13s}.letter{min-height:95svh;display:grid;place-items:center;text-align:center;padding:100px 24px;background:radial-gradient(ellipse at 75% 30%,#f8e3ed,transparent 60%),linear-gradient(155deg,#f5ecef,#faf5ee 55%,#e9d8e2)}.letter article{max-width:640px}.letter h2{font-size:clamp(48px,6vw,86px);color:#74465c}.letter p:not(.over){font:clamp(19px,2vw,25px)/1.65 Georgia,serif}.signature{font-style:italic!important;color:#84506c}.restart{background:#fff8f0;color:#62465a}.note{position:fixed;top:66px;right:5vw;font-size:13px;background:#fff6ef;padding:4px 12px;border-radius:16px;z-index:5}.note:empty{display:none}
-@keyframes sway{from{transform:translate3d(0,0,0) rotate(-2deg)}to{transform:translate3d(0,-8px,0) rotate(2deg)}}@keyframes float{0%{transform:translateY(8px);opacity:.12}70%{opacity:.85}100%{transform:translateY(-36px);opacity:.25}}.paused .flower,.paused .dust i{animation-play-state:paused}
-@media(max-width:720px){header{top:21px;font-size:19px}.music{top:15px}.hero{display:flex;flex-direction:column;justify-content:flex-end;padding:0 6vw 6svh}.bouquet{inset:8% 1% 43% 0}.copy,.dream .copy{width:100%;margin:0;text-align:center}.copy p:not(.over){max-width:370px;margin:10px auto}.copy h1{font-size:clamp(48px,10vw,65px);margin:12px 0}.copy h1 i{display:inline}.copy .over{margin:0}.hero .copy{margin-top:48svh}.dream{display:flex;flex-direction:column;justify-content:flex-end;padding:0 7vw 7svh}.dream .copy{margin-top:51svh}.fairy{width:86%;height:46%;left:7%;top:5%}.copy h2{margin:12px 0}.letter{padding-block:80px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.flower,.dust i{animation:none}}
-html{scroll-snap-type:y proximity}.scene,.letter{scroll-snap-align:start}.view{position:absolute;z-index:2;touch-action:pan-y;cursor:grab}.view:active{cursor:grabbing}.view canvas{display:block;width:100%;height:100%}.view:focus-visible{outline:2px dotted #785c77;outline-offset:-8px}.bouquet-view{inset:7% 1% 6% 45%}.fairy-view{inset:8% 46% 8% 0}.live .flower{visibility:hidden}.gesture{position:absolute;bottom:4%;right:8%;color:#685767;font-size:13px;z-index:2;margin:0;pointer-events:none}.scene:not(.live) .gesture{display:none}.dream .gesture{left:12%;right:auto}.live .view canvas{animation:arrive .75s ease-out both}.steps{position:fixed;z-index:4;right:16px;top:50%;transform:translateY(-50%);display:grid}.steps a{display:grid;place-items:center;width:30px;height:30px}.steps a:after{content:"";width:7px;height:7px;background:#846f83;border-radius:100%;opacity:.46;transition:transform .3s}.steps a[aria-current=true]:after{opacity:1;background:#704d69;transform:scale(1.55)}.scene .copy,.letter article{transition:opacity .75s,transform .75s}.sliding-away .copy,.letter.sliding-away article{opacity:.3;transform:translateY(14px)}@keyframes arrive{from{opacity:.15;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
-@media(max-width:720px){.bouquet-view{inset:8% 3% 49%}.fairy-view{inset:4% 2% 51%}.gesture,.dream .gesture{top:48%;bottom:auto;left:0;right:0;text-align:center;font-size:12px}.steps{right:1px}.steps a{width:22px;height:26px}.dream .gesture{top:49%}}@media(prefers-reduced-motion:reduce){.live .view canvas{animation:none}.scene .copy,.letter article,.steps a:after{transition:none}.sliding-away .copy,.letter.sliding-away article{opacity:1;transform:none}}</style></head><body>
-<audio id="audio" preload="none" src="media/song-1.m4a"></audio><button class="music" id="music" aria-pressed="false">♫ Musiqani yoqish</button><span class="note" role="status"></span>
-<nav class="steps" aria-label="Tabrik sahnalari"><a href="#bosh" aria-label="Guldasta" aria-current="true"></a><a href="#bog" aria-label="Pari va atirgul"></a><a href="#maktub" aria-label="Maktub"></a></nav><main><section class="scene hero" id="bosh"><header>Charosga</header><div class="bouquet"><img class="flower blue" src="media/rose.webp" alt="Ko‘k atirgul"><img class="flower pink" src="media/pink.webp" alt="Ochilgan pushti atirgul" fetchpriority="high"></div><div class="view bouquet-view" role="group" tabindex="0" aria-label="Guldastani aylantirish"></div><p class="gesture">Gulni burish uchun yon tomonga suring</p><div class="dust" aria-hidden="true"></div><div class="copy"><p class="over">24 · Tug‘ilgan kuning uchun</p><h1>Charos, <i>bu gullar senga.</i></h1><p>Qaysi gulni tanlashni o‘yladim. Ko‘k atirgulni ham, pushtisini ham yaxshi ko‘rishing esimga tushdi. Ikkalasini ham oldim.</p><a class="pill start" href="#bog">Syurprizni ochish</a></div></section>
-<section class="scene dream" id="bog"><img class="flower fairy" loading="lazy" src="media/fairy.webp" alt="Ko‘k atirgulning gulbargiga qo‘ngan qanotli pari"><div class="view fairy-view" role="group" tabindex="0" aria-label="Pari va atirgulni aylantirish"></div><p class="gesture">Gulni burish uchun yon tomonga suring</p><div class="dust" aria-hidden="true"></div><div class="copy"><p class="over">Ko‘k atirgul bag‘rida</p><h2>Bitta tilak tila.</h2><p>Hozir xayolingga birinchi kelgan orzuni eslab qol. Bir kuni u amalga oshganda, balki shu gul ham yodingga tushar.</p><a class="pill start" href="#maktub">Maktubni o‘qish</a></div></section>
-<section class="letter" id="maktub"><article><p class="over">Senga atalgan maktub</p><h2>Aziz Charos,</h2><p>Tug‘ilgan kuning muborak, Babysita! Bugun sen uchun vaqt sal sekinroq o‘tsin. Yaxshi ko‘rgan qo‘shig‘ingni oxirigacha tinglashga, tilak tilashga, eng yaqinlaring bilan uzoq kulib o‘tirishga ulgurgin.</p><p>Yangi yoshingda sog‘lig‘ing mustahkam, ko‘ngling xotirjam bo‘lsin. Aytgan gapingni eshitadigan, aytmaganingni ham sezadigan insonlar doim yoningda yursin.</p><p>Bir kuni kechga yaqin uyga qaytayotib, «Men aynan shunday hayotni orzu qilgandim», deb o‘ylashingni tilayman.</p><p class="signature">Mehr bilan, sen uchun.</p><a class="pill restart" href="#bosh">Gullarga qaytish</a></article></section></main>
-<script>
-const player=document.querySelector('audio'),button=document.querySelector('#music'),note=document.querySelector('.note');
-const songs=['media/song-1.m4a','media/song-2.m4a','media/song-3.m4a'];
-let current=0,wanted=false,started=false,failures=0;
-player.volume=.4;
-function update(){button.textContent=player.paused?'♫ Musiqani yoqish':'Ⅱ Musiqani to‘xtatish';button.setAttribute('aria-pressed',String(!player.paused))}
-function play(){wanted=true;started=true;note.textContent='';player.play().catch(e=>{if(e.name==='NotAllowedError'){wanted=false;note.textContent='Musiqani boshlash uchun ♫ ni bosing.'}update()})}
-function advance(){current=(current+1)%songs.length;player.src=songs[current];if(wanted)play()}
-player.addEventListener('ended',advance);player.addEventListener('playing',()=>{failures=0;update()});player.addEventListener('pause',update);
-player.addEventListener('error',()=>{if(!wanted)return;if(++failures<songs.length){advance()}else{wanted=false;note.textContent='Audio yuklanmadi. Qayta urinib ko‘ring.';update()}});
-button.onclick=()=>{if(wanted&&!player.paused){wanted=false;player.pause()}else{failures=0;play()}};
-document.addEventListener('click',e=>{if(!started&&e.target!==button)play()});
-for(const layer of document.querySelectorAll('.dust')){for(let i=0;i<16;i++){const mote=document.createElement('i');mote.style.left=(i*37%99)+'%';mote.style.top=(i*59%95)+'%';mote.style.animationDelay=(-i*.87)+'s';layer.append(mote)}}
-if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>{for(const e of entries)e.target.classList.toggle('paused',!e.isIntersecting)});document.querySelectorAll('.scene').forEach(s=>observer.observe(s))}
-const slideLinks=[...document.querySelectorAll('.steps a')],slides=slideLinks.map(link=>document.querySelector(link.hash));
-function selectSlide(){let nearest=0,distance=Infinity;slides.forEach((s,i)=>{const r=s.getBoundingClientRect(),d=Math.abs(r.top+Math.min(r.height,innerHeight)/2-innerHeight/2);if(d<distance){distance=d;nearest=i} s.classList.toggle('sliding-away',r.bottom<innerHeight*.18||r.top>innerHeight*.90)});slideLinks.forEach((a,i)=>a.setAttribute('aria-current',String(i===nearest)))}
-let scrollUpdate=0;addEventListener('scroll',()=>{if(!scrollUpdate)scrollUpdate=requestAnimationFrame(()=>{scrollUpdate=0;selectSlide()})},{passive:true});addEventListener('resize',selectSlide);selectSlide();
-</script><script defer src="three/garden.js"></script></body></html>
+<html lang="uz">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#100912" />
+    <title>Charos uchun · Tug‘ilgan kuning muborak</title>
+    <meta name="description" content="Ikki atirgul, uchta qo‘shiq va senga yozilgan bir maktub." />
+    <link rel="preload" href="fonts/great-vibes.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="night.css" />
+    <script defer src="bloom.js"></script>
+    <script defer src="surprise.js"></script>
+    <script defer src="three/garden.js"></script>
+  </head>
+  <body>
+    <div class="night" aria-hidden="true"></div>
+    <div class="music">
+      <audio id="player" preload="none" src="media/song-1.m4a"></audio>
+      <button id="play" type="button" aria-label="Musiqani yoqish" aria-pressed="false">
+        <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        <span id="music-text">Musiqa</span>
+      </button>
+      <button id="next" type="button" hidden aria-label="Keyingi qo‘shiq">
+        <span aria-hidden="true"></span>
+      </button>
+      <span class="status" role="status"></span>
+    </div>
+    <main>
+      <section class="overture" id="top" aria-label="Charosga syurpriz">
+        <div class="stage">
+          <div class="heading">
+            <p class="eyebrow">Tug‘ilgan kuning muborak</p>
+            <h1>Charos</h1>
+          </div>
+          <canvas id="dust" aria-hidden="true"></canvas>
+          <div class="name-caption">Tug‘ilgan kuning muborak!</div>
+          <a class="rose-caption" href="#bosh" tabindex="-1">Sen uchun</a>
+          <div class="invitation">
+            <button id="unseal" class="pill" type="button">Maktubni ochish</button>
+            <p class="hint">yoki pastga sur</p>
+          </div>
+        </div>
+      </section>
+      <section class="scene blue" id="bosh">
+        <div class="art">
+          <div
+            class="view"
+            data-model="blue"
+            tabindex="0"
+            role="group"
+            aria-label="Ko‘k atirgul. Aylantirish uchun yon tomonga suring yoki chap va o‘ng tugmalardan foydalaning."
+          >
+            <img loading="lazy" src="media/rose.webp" alt="Ko‘k atirgul" />
+          </div>
+          <p class="gesture">Gulni aylantirish uchun yon tomonga sur</p>
+        </div>
+        <div class="copy">
+          <p class="eyebrow">Senga atab tanladim</p>
+          <h2>Ko‘k <em>atirgul</em></h2>
+          <p>
+            Ko‘k atirgulni yaxshi ko‘rishingni eslab qolgandim. Endi qayerda shunday gul ko‘rsam,
+            birinchi bo‘lib seni o‘ylayman.
+          </p>
+          <a href="#pushti" class="pill">Yana bir gul</a>
+        </div>
+      </section>
+      <section class="scene pink" id="pushti">
+        <div class="art">
+          <div
+            class="view"
+            data-model="pink"
+            tabindex="0"
+            role="group"
+            aria-label="Pushti atirgul. Gulni aylantirish uchun yon tomonga suring."
+          >
+            <img loading="lazy" src="media/pink.webp" alt="Pushti atirgul" />
+          </div>
+        </div>
+        <div class="copy">
+          <p class="eyebrow">Pushti atirgul</p>
+          <h2>Bu ham <em>senga</em></h2>
+          <p>
+            Shu gulni qo‘lingga tutqazganimda yuzingda paydo bo‘ladigan tabassumni tasavvur qildim.
+            Hozir ham shunday kulib turgan bo‘lsang, niyatimga yetdim.
+          </p>
+          <a href="#bog" class="pill">Tilak tilash</a>
+        </div>
+      </section>
+      <section class="scene fairy" id="bog">
+        <div class="art">
+          <div
+            class="view"
+            data-model="fairy"
+            tabindex="0"
+            role="group"
+            aria-label="Ko‘k atirgul va pari. Aylantirish uchun yon tomonga suring."
+          >
+            <img loading="lazy" src="media/fairy.webp" alt="Ko‘k atirgulga qo‘ngan pari" />
+          </div>
+        </div>
+        <div class="copy">
+          <p class="eyebrow">Bir lahza ko‘zlaringni yum</p>
+          <h2>Bir tilak <em>tila</em></h2>
+          <p>
+            O‘zing uchun eng ko‘p nimani istaysan? Shu tilagingni ichingda ayt. Bir kun u amalga
+            oshganda, bugungi oqshomni eslab qo‘y.
+          </p>
+          <button id="wish" class="pill" type="button">Tilak tiladim</button>
+        </div>
+      </section>
+      <section class="letter" id="maktub">
+        <article>
+          <p class="eyebrow">Taqvimda 24, xayolimda sen</p>
+          <h2>Aziz Charos,</h2>
+          <p>
+            Bu ikki atirgulni ham, uchala qo‘shiqni ham seni o‘ylab tanladim. Bir kun shu kuylardan
+            birini tasodifan eshitib qolsang, bugungi tabassuming yodingga tushsin.
+          </p>
+          <p class="dedication">Tug‘ilgan kuning muborak, Babysita!</p>
+          <p>
+            Senga avvalo sog‘lik va ko‘ngil xotirjamligini tilayman. Yoningda quvonchingni birinchi
+            bo‘lib aytging keladigan, sukutingni ham tushunadigan insonlar ko‘p bo‘lsin.
+          </p>
+          <p>
+            Hali shunday oqshomlaring ko‘p bo‘lsinki, derazadan tashqariga qarab, «Men aynan shunday
+            hayotni orzu qilgandim», deb beixtiyor jilmayib qo‘y.
+          </p>
+          <p class="signature">Borliging uchun rahmat.</p>
+          <a href="#top" class="again">Qayta ko‘rish</a>
+        </article>
+      </section>
+    </main>
+    <nav class="steps" aria-label="Tabrik sahnalari">
+      <a href="#top" aria-label="Konvert" aria-current="true"></a>
+      <a href="#bosh" aria-label="Ko‘k atirgul"></a>
+      <a href="#pushti" aria-label="Pushti atirgul"></a>
+      <a href="#bog" aria-label="Tilak"></a>
+      <a href="#maktub" aria-label="Maktub"></a>
+    </nav>
+  </body>
+</html>
